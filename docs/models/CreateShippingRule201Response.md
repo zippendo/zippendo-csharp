@@ -6,18 +6,20 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | Unique shipping rule identifier | 
 **Name** | **string** | Shipping rule name | 
-**Translations** | [**Dictionary&lt;string, ListShippingRules200ResponseDataInnerTranslationsValue&gt;**](ListShippingRules200ResponseDataInnerTranslationsValue.md) | Checkout name and description per language | 
+**Translations** | [**Dictionary&lt;string, ListShippingRules200ResponseDataInnerTranslationsValue&gt;**](ListShippingRules200ResponseDataInnerTranslationsValue.md) | Checkout name and description per language, keyed by ISO 639-1 language code | 
 **CarrierId** | **string** | Carrier ID | 
 **ProductId** | **string** | Product ID from carrier | 
 **Services** | **List&lt;string&gt;** | List of selected services | 
 **AdditionalParameters** | [**Dictionary&lt;string, ListShippingRules200ResponseDataInnerAdditionalParametersValue&gt;**](ListShippingRules200ResponseDataInnerAdditionalParametersValue.md) | Carrier-specific extra parameters, keyed by the carrier parameter &#x60;key&#x60; from the product&#39;s &#x60;additionalParameters[].key&#x60;. | 
 **AddressId** | **string** | Sender address ID | 
 **ReceivingCountries** | **List&lt;string&gt;** | List of supported country codes | 
-**Conditions** | [**List&lt;ListShippingRules200ResponseDataInnerConditionsInner&gt;**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Rule conditions (weight/price/quantity) | 
+**Conditions** | [**List&lt;ListShippingRules200ResponseDataInnerConditionsInner&gt;**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate | 
+**Availability** | [**List&lt;ListShippingRules200ResponseDataInnerAvailabilityInner&gt;**](ListShippingRules200ResponseDataInnerAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. | 
 **AutoPrintTrigger** | **string** | When automatic printing starts: &#x60;ON_BOOKING&#x60; prints as soon as the shipment is sent, &#x60;ON_SCAN&#x60; waits until the packing slip is scanned. | 
 **OrgId** | **string** | Owning organization ID | 
 **CreatedAt** | **string** | Creation timestamp (ISO 8601) | 
 **UpdatedAt** | **string** | Last update timestamp (ISO 8601) | 
+**InternalName** | **string** | Your own label for the rule in lists and pickers. Checkout shows &#x60;name&#x60;, never this. | 
 **Description** | **string** | Optional description | 
 **Direction** | **string** | Whether this rule is for outbound or inbound (return) shipments | [default to DirectionEnum.Outbound]
 **EmailNotification** | **bool** | Send an email notification to the receiver | [default to false]

@@ -39,6 +39,7 @@ namespace Zippendo.Model
         /// <param name="productId">Carrier product applied by the rule.</param>
         /// <param name="services">Additional service codes applied by the rule.</param>
         /// <param name="addressId">Sender address applied by the rule.</param>
+        /// <param name="internalName">The rule&#39;s internal name, shown to your team instead of its checkout name.</param>
         /// <param name="returnShippingRuleId">ID of the linked return shipping rule.</param>
         /// <param name="autoCreateReturnShipment">Whether a return shipment is created automatically.</param>
         /// <param name="autoPrintLabels">Whether labels are printed automatically on send.</param>
@@ -46,7 +47,7 @@ namespace Zippendo.Model
         /// <param name="labelPrinterId">Printer used for labels.</param>
         /// <param name="documentPrinterId">Printer used for documents.</param>
         [JsonConstructor]
-        public GetOrder200ResponseShippingRule(string id, string name, string carrierId, string productId, List<string> services, string addressId, Option<string?> returnShippingRuleId = default, Option<bool?> autoCreateReturnShipment = default, Option<bool?> autoPrintLabels = default, Option<bool?> autoPrintDocuments = default, Option<string?> labelPrinterId = default, Option<string?> documentPrinterId = default)
+        public GetOrder200ResponseShippingRule(string id, string name, string carrierId, string productId, List<string> services, string addressId, Option<string?> internalName = default, Option<string?> returnShippingRuleId = default, Option<bool?> autoCreateReturnShipment = default, Option<bool?> autoPrintLabels = default, Option<bool?> autoPrintDocuments = default, Option<string?> labelPrinterId = default, Option<string?> documentPrinterId = default)
         {
             Id = id;
             Name = name;
@@ -54,6 +55,7 @@ namespace Zippendo.Model
             ProductId = productId;
             Services = services;
             AddressId = addressId;
+            InternalNameOption = internalName;
             ReturnShippingRuleIdOption = returnShippingRuleId;
             AutoCreateReturnShipmentOption = autoCreateReturnShipment;
             AutoPrintLabelsOption = autoPrintLabels;
@@ -112,6 +114,21 @@ namespace Zippendo.Model
         /* <example>addr_7e8f9a0b</example> */
         [JsonPropertyName("addressId")]
         public string AddressId { get; set; }
+
+        /// <summary>
+        /// Used to track the state of InternalName
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> InternalNameOption { get; private set; }
+
+        /// <summary>
+        /// The rule&#39;s internal name, shown to your team instead of its checkout name.
+        /// </summary>
+        /// <value>The rule&#39;s internal name, shown to your team instead of its checkout name.</value>
+        /* <example>GLS DK under 100</example> */
+        [JsonPropertyName("internalName")]
+        public string? InternalName { get { return this.InternalNameOption.Value; } set { this.InternalNameOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of ReturnShippingRuleId
@@ -217,6 +234,7 @@ namespace Zippendo.Model
             sb.Append("  ProductId: ").Append(ProductId).Append("\n");
             sb.Append("  Services: ").Append(Services).Append("\n");
             sb.Append("  AddressId: ").Append(AddressId).Append("\n");
+            sb.Append("  InternalName: ").Append(InternalName).Append("\n");
             sb.Append("  ReturnShippingRuleId: ").Append(ReturnShippingRuleId).Append("\n");
             sb.Append("  AutoCreateReturnShipment: ").Append(AutoCreateReturnShipment).Append("\n");
             sb.Append("  AutoPrintLabels: ").Append(AutoPrintLabels).Append("\n");
@@ -266,6 +284,7 @@ namespace Zippendo.Model
             Option<string?> productId = default;
             Option<List<string>?> services = default;
             Option<string?> addressId = default;
+            Option<string?> internalName = default;
             Option<string?> returnShippingRuleId = default;
             Option<bool?> autoCreateReturnShipment = default;
             Option<bool?> autoPrintLabels = default;
@@ -305,6 +324,9 @@ namespace Zippendo.Model
                             break;
                         case "addressId":
                             addressId = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "internalName":
+                            internalName = new Option<string?>(utf8JsonReader.GetString());
                             break;
                         case "returnShippingRuleId":
                             returnShippingRuleId = new Option<string?>(utf8JsonReader.GetString());
@@ -375,7 +397,7 @@ namespace Zippendo.Model
             if (autoPrintDocuments.IsSet && autoPrintDocuments.Value == null)
                 throw new ArgumentNullException(nameof(autoPrintDocuments), "Property is not nullable for class GetOrder200ResponseShippingRule.");
 
-            return new GetOrder200ResponseShippingRule(id.Value!, name.Value!, carrierId.Value!, productId.Value!, services.Value!, addressId.Value!, returnShippingRuleId, autoCreateReturnShipment, autoPrintLabels, autoPrintDocuments, labelPrinterId, documentPrinterId);
+            return new GetOrder200ResponseShippingRule(id.Value!, name.Value!, carrierId.Value!, productId.Value!, services.Value!, addressId.Value!, internalName, returnShippingRuleId, autoCreateReturnShipment, autoPrintLabels, autoPrintDocuments, labelPrinterId, documentPrinterId);
         }
 
         /// <summary>
@@ -431,6 +453,12 @@ namespace Zippendo.Model
             writer.WritePropertyName("services");
             JsonSerializer.Serialize(writer, getOrder200ResponseShippingRule.Services, jsonSerializerOptions);
             writer.WriteString("addressId", getOrder200ResponseShippingRule.AddressId);
+
+            if (getOrder200ResponseShippingRule.InternalNameOption.IsSet)
+                if (getOrder200ResponseShippingRule.InternalNameOption.Value != null)
+                    writer.WriteString("internalName", getOrder200ResponseShippingRule.InternalName);
+                else
+                    writer.WriteNull("internalName");
 
             if (getOrder200ResponseShippingRule.ReturnShippingRuleIdOption.IsSet)
                 if (getOrder200ResponseShippingRule.ReturnShippingRuleIdOption.Value != null)

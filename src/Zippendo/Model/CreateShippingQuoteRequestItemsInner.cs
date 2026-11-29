@@ -40,8 +40,11 @@ namespace Zippendo.Model
         /// <param name="sku">SKU identifier</param>
         /// <param name="productId">Product ID</param>
         /// <param name="variantId">Variant ID</param>
+        /// <param name="lengthCm">Per-unit length in centimetres. 0 means unknown.</param>
+        /// <param name="widthCm">Per-unit width in centimetres. 0 means unknown.</param>
+        /// <param name="heightCm">Per-unit height in centimetres. 0 means unknown.</param>
         [JsonConstructor]
-        public CreateShippingQuoteRequestItemsInner(string name, long quantity, decimal grams, decimal price, Option<string?> sku = default, Option<string?> productId = default, Option<string?> variantId = default)
+        public CreateShippingQuoteRequestItemsInner(string name, long quantity, decimal grams, decimal price, Option<string?> sku = default, Option<string?> productId = default, Option<string?> variantId = default, Option<decimal?> lengthCm = default, Option<decimal?> widthCm = default, Option<decimal?> heightCm = default)
         {
             Name = name;
             Quantity = quantity;
@@ -50,6 +53,9 @@ namespace Zippendo.Model
             SkuOption = sku;
             ProductIdOption = productId;
             VariantIdOption = variantId;
+            LengthCmOption = lengthCm;
+            WidthCmOption = widthCm;
+            HeightCmOption = heightCm;
             OnCreated();
         }
 
@@ -133,6 +139,51 @@ namespace Zippendo.Model
         public string? VariantId { get { return this.VariantIdOption.Value; } set { this.VariantIdOption = new Option<string?>(value); } }
 
         /// <summary>
+        /// Used to track the state of LengthCm
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> LengthCmOption { get; private set; }
+
+        /// <summary>
+        /// Per-unit length in centimetres. 0 means unknown.
+        /// </summary>
+        /// <value>Per-unit length in centimetres. 0 means unknown.</value>
+        /* <example>40</example> */
+        [JsonPropertyName("lengthCm")]
+        public decimal? LengthCm { get { return this.LengthCmOption.Value; } set { this.LengthCmOption = new Option<decimal?>(value); } }
+
+        /// <summary>
+        /// Used to track the state of WidthCm
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> WidthCmOption { get; private set; }
+
+        /// <summary>
+        /// Per-unit width in centimetres. 0 means unknown.
+        /// </summary>
+        /// <value>Per-unit width in centimetres. 0 means unknown.</value>
+        /* <example>30</example> */
+        [JsonPropertyName("widthCm")]
+        public decimal? WidthCm { get { return this.WidthCmOption.Value; } set { this.WidthCmOption = new Option<decimal?>(value); } }
+
+        /// <summary>
+        /// Used to track the state of HeightCm
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> HeightCmOption { get; private set; }
+
+        /// <summary>
+        /// Per-unit height in centimetres. 0 means unknown.
+        /// </summary>
+        /// <value>Per-unit height in centimetres. 0 means unknown.</value>
+        /* <example>10</example> */
+        [JsonPropertyName("heightCm")]
+        public decimal? HeightCm { get { return this.HeightCmOption.Value; } set { this.HeightCmOption = new Option<decimal?>(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -147,6 +198,9 @@ namespace Zippendo.Model
             sb.Append("  Sku: ").Append(Sku).Append("\n");
             sb.Append("  ProductId: ").Append(ProductId).Append("\n");
             sb.Append("  VariantId: ").Append(VariantId).Append("\n");
+            sb.Append("  LengthCm: ").Append(LengthCm).Append("\n");
+            sb.Append("  WidthCm: ").Append(WidthCm).Append("\n");
+            sb.Append("  HeightCm: ").Append(HeightCm).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -191,6 +245,9 @@ namespace Zippendo.Model
             Option<string?> sku = default;
             Option<string?> productId = default;
             Option<string?> variantId = default;
+            Option<decimal?> lengthCm = default;
+            Option<decimal?> widthCm = default;
+            Option<decimal?> heightCm = default;
 
             while (utf8JsonReader.Read())
             {
@@ -228,6 +285,15 @@ namespace Zippendo.Model
                         case "variantId":
                             variantId = new Option<string?>(utf8JsonReader.GetString());
                             break;
+                        case "lengthCm":
+                            lengthCm = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
+                        case "widthCm":
+                            widthCm = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
+                        case "heightCm":
+                            heightCm = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
                         default:
                             break;
                     }
@@ -258,7 +324,16 @@ namespace Zippendo.Model
             if (price.IsSet && price.Value == null)
                 throw new ArgumentNullException(nameof(price), "Property is not nullable for class CreateShippingQuoteRequestItemsInner.");
 
-            return new CreateShippingQuoteRequestItemsInner(name.Value!, quantity.Value!.Value!, grams.Value!.Value!, price.Value!.Value!, sku, productId, variantId);
+            if (lengthCm.IsSet && lengthCm.Value == null)
+                throw new ArgumentNullException(nameof(lengthCm), "Property is not nullable for class CreateShippingQuoteRequestItemsInner.");
+
+            if (widthCm.IsSet && widthCm.Value == null)
+                throw new ArgumentNullException(nameof(widthCm), "Property is not nullable for class CreateShippingQuoteRequestItemsInner.");
+
+            if (heightCm.IsSet && heightCm.Value == null)
+                throw new ArgumentNullException(nameof(heightCm), "Property is not nullable for class CreateShippingQuoteRequestItemsInner.");
+
+            return new CreateShippingQuoteRequestItemsInner(name.Value!, quantity.Value!.Value!, grams.Value!.Value!, price.Value!.Value!, sku, productId, variantId, lengthCm, widthCm, heightCm);
         }
 
         /// <summary>
@@ -313,6 +388,15 @@ namespace Zippendo.Model
                     writer.WriteString("variantId", createShippingQuoteRequestItemsInner.VariantId);
                 else
                     writer.WriteNull("variantId");
+
+            if (createShippingQuoteRequestItemsInner.LengthCmOption.IsSet)
+                writer.WriteNumber("lengthCm", createShippingQuoteRequestItemsInner.LengthCmOption.Value!.Value);
+
+            if (createShippingQuoteRequestItemsInner.WidthCmOption.IsSet)
+                writer.WriteNumber("widthCm", createShippingQuoteRequestItemsInner.WidthCmOption.Value!.Value);
+
+            if (createShippingQuoteRequestItemsInner.HeightCmOption.IsSet)
+                writer.WriteNumber("heightCm", createShippingQuoteRequestItemsInner.HeightCmOption.Value!.Value);
         }
     }
 }

@@ -35,7 +35,7 @@ namespace Zippendo.Model
         /// </summary>
         /// <param name="id">Unique shipment identifier.</param>
         /// <param name="reference">Customer-facing shipment reference.</param>
-        /// <param name="parties">Parties involved in the shipment (sender, receiver, etc.).</param>
+        /// <param name="parties">Parties involved in the shipment (sender, receiver, etc.). An address taken from an order can have blank fields; the shipment cannot be sent until they are filled in.</param>
         /// <param name="type">Direction of the shipment relative to the organization.</param>
         /// <param name="carrierSettings">carrierSettings</param>
         /// <param name="parcels">Parcels included in the shipment.</param>
@@ -340,9 +340,9 @@ namespace Zippendo.Model
         public string Reference { get; set; }
 
         /// <summary>
-        /// Parties involved in the shipment (sender, receiver, etc.).
+        /// Parties involved in the shipment (sender, receiver, etc.). An address taken from an order can have blank fields; the shipment cannot be sent until they are filled in.
         /// </summary>
-        /// <value>Parties involved in the shipment (sender, receiver, etc.).</value>
+        /// <value>Parties involved in the shipment (sender, receiver, etc.). An address taken from an order can have blank fields; the shipment cannot be sent until they are filled in.</value>
         [JsonPropertyName("parties")]
         public List<CreateShipment201ResponsePartiesInner> Parties { get; set; }
 

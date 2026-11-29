@@ -547,644 +547,649 @@ namespace Zippendo.Model
             SHIPMENTSERVICEPOINTREQUIRED = 80,
 
             /// <summary>
+            /// Enum SHIPMENTADDRESSINCOMPLETE for value: SHIPMENT_ADDRESS_INCOMPLETE
+            /// </summary>
+            SHIPMENTADDRESSINCOMPLETE = 81,
+
+            /// <summary>
             /// Enum SHIPMENTSENDNOTATTEMPTED for value: SHIPMENT_SEND_NOT_ATTEMPTED
             /// </summary>
-            SHIPMENTSENDNOTATTEMPTED = 81,
+            SHIPMENTSENDNOTATTEMPTED = 82,
 
             /// <summary>
             /// Enum PARCELNOTFOUND for value: PARCEL_NOT_FOUND
             /// </summary>
-            PARCELNOTFOUND = 82,
+            PARCELNOTFOUND = 83,
 
             /// <summary>
             /// Enum PARCELINVALIDSPLIT for value: PARCEL_INVALID_SPLIT
             /// </summary>
-            PARCELINVALIDSPLIT = 83,
+            PARCELINVALIDSPLIT = 84,
 
             /// <summary>
             /// Enum PICKUPNOTFOUND for value: PICKUP_NOT_FOUND
             /// </summary>
-            PICKUPNOTFOUND = 84,
+            PICKUPNOTFOUND = 85,
 
             /// <summary>
             /// Enum PICKUPFAILED for value: PICKUP_FAILED
             /// </summary>
-            PICKUPFAILED = 85,
+            PICKUPFAILED = 86,
 
             /// <summary>
             /// Enum CARRIERERROR for value: CARRIER_ERROR
             /// </summary>
-            CARRIERERROR = 86,
+            CARRIERERROR = 87,
 
             /// <summary>
             /// Enum CARRIERAUTHFAILED for value: CARRIER_AUTH_FAILED
             /// </summary>
-            CARRIERAUTHFAILED = 87,
+            CARRIERAUTHFAILED = 88,
 
             /// <summary>
             /// Enum CARRIERNOTFOUND for value: CARRIER_NOT_FOUND
             /// </summary>
-            CARRIERNOTFOUND = 88,
+            CARRIERNOTFOUND = 89,
 
             /// <summary>
             /// Enum CARRIERHASPICKUPS for value: CARRIER_HAS_PICKUPS
             /// </summary>
-            CARRIERHASPICKUPS = 89,
+            CARRIERHASPICKUPS = 90,
 
             /// <summary>
             /// Enum CARRIERPRODUCTNOTFOUND for value: CARRIER_PRODUCT_NOT_FOUND
             /// </summary>
-            CARRIERPRODUCTNOTFOUND = 90,
+            CARRIERPRODUCTNOTFOUND = 91,
 
             /// <summary>
             /// Enum CARRIERPRODUCTROUTEUNSUPPORTED for value: CARRIER_PRODUCT_ROUTE_UNSUPPORTED
             /// </summary>
-            CARRIERPRODUCTROUTEUNSUPPORTED = 91,
+            CARRIERPRODUCTROUTEUNSUPPORTED = 92,
 
             /// <summary>
             /// Enum CARRIERCONFIGINVALID for value: CARRIER_CONFIG_INVALID
             /// </summary>
-            CARRIERCONFIGINVALID = 92,
+            CARRIERCONFIGINVALID = 93,
 
             /// <summary>
             /// Enum CARRIERPARAMETERINVALID for value: CARRIER_PARAMETER_INVALID
             /// </summary>
-            CARRIERPARAMETERINVALID = 93,
+            CARRIERPARAMETERINVALID = 94,
 
             /// <summary>
             /// Enum CARRIERSERVERUNAVAILABLE for value: CARRIER_SERVER_UNAVAILABLE
             /// </summary>
-            CARRIERSERVERUNAVAILABLE = 94,
+            CARRIERSERVERUNAVAILABLE = 95,
 
             /// <summary>
             /// Enum CARRIERUNREACHABLE for value: CARRIER_UNREACHABLE
             /// </summary>
-            CARRIERUNREACHABLE = 95,
+            CARRIERUNREACHABLE = 96,
 
             /// <summary>
             /// Enum CARRIERNOTRESPONDING for value: CARRIER_NOT_RESPONDING
             /// </summary>
-            CARRIERNOTRESPONDING = 96,
+            CARRIERNOTRESPONDING = 97,
 
             /// <summary>
             /// Enum LABELDOWNLOADFAILED for value: LABEL_DOWNLOAD_FAILED
             /// </summary>
-            LABELDOWNLOADFAILED = 97,
+            LABELDOWNLOADFAILED = 98,
 
             /// <summary>
             /// Enum CARRIERBOOKINGUNCONFIRMED for value: CARRIER_BOOKING_UNCONFIRMED
             /// </summary>
-            CARRIERBOOKINGUNCONFIRMED = 98,
+            CARRIERBOOKINGUNCONFIRMED = 99,
 
             /// <summary>
             /// Enum CARRIERPICKUPUNCONFIRMED for value: CARRIER_PICKUP_UNCONFIRMED
             /// </summary>
-            CARRIERPICKUPUNCONFIRMED = 99,
+            CARRIERPICKUPUNCONFIRMED = 100,
 
             /// <summary>
             /// Enum CARRIERDOCUMENTINCOMPLETE for value: CARRIER_DOCUMENT_INCOMPLETE
             /// </summary>
-            CARRIERDOCUMENTINCOMPLETE = 100,
+            CARRIERDOCUMENTINCOMPLETE = 101,
 
             /// <summary>
             /// Enum CARRIERQRCODENOTISSUED for value: CARRIER_QR_CODE_NOT_ISSUED
             /// </summary>
-            CARRIERQRCODENOTISSUED = 101,
+            CARRIERQRCODENOTISSUED = 102,
 
             /// <summary>
             /// Enum CARRIERLABELNOTISSUED for value: CARRIER_LABEL_NOT_ISSUED
             /// </summary>
-            CARRIERLABELNOTISSUED = 102,
+            CARRIERLABELNOTISSUED = 103,
 
             /// <summary>
             /// Enum CARRIERCUSTOMSDATANOTACCEPTED for value: CARRIER_CUSTOMS_DATA_NOT_ACCEPTED
             /// </summary>
-            CARRIERCUSTOMSDATANOTACCEPTED = 103,
+            CARRIERCUSTOMSDATANOTACCEPTED = 104,
 
             /// <summary>
             /// Enum CARRIERBOOKINGCHANGED for value: CARRIER_BOOKING_CHANGED
             /// </summary>
-            CARRIERBOOKINGCHANGED = 104,
+            CARRIERBOOKINGCHANGED = 105,
 
             /// <summary>
             /// Enum CARRIERGLSWRONGADDRESS for value: CARRIER_GLS_WRONG_ADDRESS
             /// </summary>
-            CARRIERGLSWRONGADDRESS = 105,
+            CARRIERGLSWRONGADDRESS = 106,
 
             /// <summary>
             /// Enum CARRIERGLSBOOKINGFAILED for value: CARRIER_GLS_BOOKING_FAILED
             /// </summary>
-            CARRIERGLSBOOKINGFAILED = 106,
+            CARRIERGLSBOOKINGFAILED = 107,
 
             /// <summary>
             /// Enum CARRIERDAOINVALIDPOSTALCODE for value: CARRIER_DAO_INVALID_POSTAL_CODE
             /// </summary>
-            CARRIERDAOINVALIDPOSTALCODE = 107,
+            CARRIERDAOINVALIDPOSTALCODE = 108,
 
             /// <summary>
             /// Enum CARRIERPOSTNORDBOOKINGFAILED for value: CARRIER_POSTNORD_BOOKING_FAILED
             /// </summary>
-            CARRIERPOSTNORDBOOKINGFAILED = 108,
+            CARRIERPOSTNORDBOOKINGFAILED = 109,
 
             /// <summary>
             /// Enum CARRIERFEDEXBOOKINGFAILED for value: CARRIER_FEDEX_BOOKING_FAILED
             /// </summary>
-            CARRIERFEDEXBOOKINGFAILED = 109,
+            CARRIERFEDEXBOOKINGFAILED = 110,
 
             /// <summary>
             /// Enum CARRIERDHLEXPRESSBOOKINGFAILED for value: CARRIER_DHL_EXPRESS_BOOKING_FAILED
             /// </summary>
-            CARRIERDHLEXPRESSBOOKINGFAILED = 110,
+            CARRIERDHLEXPRESSBOOKINGFAILED = 111,
 
             /// <summary>
             /// Enum CARRIERDHLPARCELNLBOOKINGFAILED for value: CARRIER_DHL_PARCEL_NL_BOOKING_FAILED
             /// </summary>
-            CARRIERDHLPARCELNLBOOKINGFAILED = 111,
+            CARRIERDHLPARCELNLBOOKINGFAILED = 112,
 
             /// <summary>
             /// Enum CARRIERDHLECOMMERCEEUBOOKINGFAILED for value: CARRIER_DHL_ECOMMERCE_EU_BOOKING_FAILED
             /// </summary>
-            CARRIERDHLECOMMERCEEUBOOKINGFAILED = 112,
+            CARRIERDHLECOMMERCEEUBOOKINGFAILED = 113,
 
             /// <summary>
             /// Enum CARRIERDHLPARCELDEBOOKINGFAILED for value: CARRIER_DHL_PARCEL_DE_BOOKING_FAILED
             /// </summary>
-            CARRIERDHLPARCELDEBOOKINGFAILED = 113,
+            CARRIERDHLPARCELDEBOOKINGFAILED = 114,
 
             /// <summary>
             /// Enum CARRIERDHLPARCELPLBOOKINGFAILED for value: CARRIER_DHL_PARCEL_PL_BOOKING_FAILED
             /// </summary>
-            CARRIERDHLPARCELPLBOOKINGFAILED = 114,
+            CARRIERDHLPARCELPLBOOKINGFAILED = 115,
 
             /// <summary>
             /// Enum CARRIERUPSBOOKINGFAILED for value: CARRIER_UPS_BOOKING_FAILED
             /// </summary>
-            CARRIERUPSBOOKINGFAILED = 115,
+            CARRIERUPSBOOKINGFAILED = 116,
 
             /// <summary>
             /// Enum CARRIERMATKAHUOLTOBOOKINGFAILED for value: CARRIER_MATKAHUOLTO_BOOKING_FAILED
             /// </summary>
-            CARRIERMATKAHUOLTOBOOKINGFAILED = 116,
+            CARRIERMATKAHUOLTOBOOKINGFAILED = 117,
 
             /// <summary>
             /// Enum CARRIERDPDPLBOOKINGFAILED for value: CARRIER_DPD_PL_BOOKING_FAILED
             /// </summary>
-            CARRIERDPDPLBOOKINGFAILED = 117,
+            CARRIERDPDPLBOOKINGFAILED = 118,
 
             /// <summary>
             /// Enum CARRIERDPDHUBOOKINGFAILED for value: CARRIER_DPD_HU_BOOKING_FAILED
             /// </summary>
-            CARRIERDPDHUBOOKINGFAILED = 118,
+            CARRIERDPDHUBOOKINGFAILED = 119,
 
             /// <summary>
             /// Enum CARRIERDPDCHBOOKINGFAILED for value: CARRIER_DPD_CH_BOOKING_FAILED
             /// </summary>
-            CARRIERDPDCHBOOKINGFAILED = 119,
+            CARRIERDPDCHBOOKINGFAILED = 120,
 
             /// <summary>
             /// Enum CARRIERDPDBEBOOKINGFAILED for value: CARRIER_DPD_BE_BOOKING_FAILED
             /// </summary>
-            CARRIERDPDBEBOOKINGFAILED = 120,
+            CARRIERDPDBEBOOKINGFAILED = 121,
 
             /// <summary>
             /// Enum CARRIERDPDLVBOOKINGFAILED for value: CARRIER_DPD_LV_BOOKING_FAILED
             /// </summary>
-            CARRIERDPDLVBOOKINGFAILED = 121,
+            CARRIERDPDLVBOOKINGFAILED = 122,
 
             /// <summary>
             /// Enum CARRIERDPDLTBOOKINGFAILED for value: CARRIER_DPD_LT_BOOKING_FAILED
             /// </summary>
-            CARRIERDPDLTBOOKINGFAILED = 122,
+            CARRIERDPDLTBOOKINGFAILED = 123,
 
             /// <summary>
             /// Enum CARRIERDPDDEBOOKINGFAILED for value: CARRIER_DPD_DE_BOOKING_FAILED
             /// </summary>
-            CARRIERDPDDEBOOKINGFAILED = 123,
+            CARRIERDPDDEBOOKINGFAILED = 124,
 
             /// <summary>
             /// Enum CARRIERPOSTNLBOOKINGFAILED for value: CARRIER_POSTNL_BOOKING_FAILED
             /// </summary>
-            CARRIERPOSTNLBOOKINGFAILED = 124,
+            CARRIERPOSTNLBOOKINGFAILED = 125,
 
             /// <summary>
             /// Enum CARRIERPOSTIBOOKINGFAILED for value: CARRIER_POSTI_BOOKING_FAILED
             /// </summary>
-            CARRIERPOSTIBOOKINGFAILED = 125,
+            CARRIERPOSTIBOOKINGFAILED = 126,
 
             /// <summary>
             /// Enum CARRIERINPOSTBOOKINGFAILED for value: CARRIER_INPOST_BOOKING_FAILED
             /// </summary>
-            CARRIERINPOSTBOOKINGFAILED = 126,
+            CARRIERINPOSTBOOKINGFAILED = 127,
 
             /// <summary>
             /// Enum CARRIERROYALMAILBOOKINGFAILED for value: CARRIER_ROYAL_MAIL_BOOKING_FAILED
             /// </summary>
-            CARRIERROYALMAILBOOKINGFAILED = 127,
+            CARRIERROYALMAILBOOKINGFAILED = 128,
 
             /// <summary>
             /// Enum CARRIERHELTHJEMBOOKINGFAILED for value: CARRIER_HELTHJEM_BOOKING_FAILED
             /// </summary>
-            CARRIERHELTHJEMBOOKINGFAILED = 128,
+            CARRIERHELTHJEMBOOKINGFAILED = 129,
 
             /// <summary>
             /// Enum CARRIERDANSKEFRAGTMAENDBOOKINGFAILED for value: CARRIER_DANSKE_FRAGTMAEND_BOOKING_FAILED
             /// </summary>
-            CARRIERDANSKEFRAGTMAENDBOOKINGFAILED = 129,
+            CARRIERDANSKEFRAGTMAENDBOOKINGFAILED = 130,
 
             /// <summary>
             /// Enum CARRIERDSVXPRESSBOOKINGFAILED for value: CARRIER_DSV_XPRESS_BOOKING_FAILED
             /// </summary>
-            CARRIERDSVXPRESSBOOKINGFAILED = 130,
+            CARRIERDSVXPRESSBOOKINGFAILED = 131,
 
             /// <summary>
             /// Enum CARRIERDSVROADBOOKINGFAILED for value: CARRIER_DSV_ROAD_BOOKING_FAILED
             /// </summary>
-            CARRIERDSVROADBOOKINGFAILED = 131,
+            CARRIERDSVROADBOOKINGFAILED = 132,
 
             /// <summary>
             /// Enum CARRIERDSVSCHENKERBOOKINGFAILED for value: CARRIER_DSV_SCHENKER_BOOKING_FAILED
             /// </summary>
-            CARRIERDSVSCHENKERBOOKINGFAILED = 132,
+            CARRIERDSVSCHENKERBOOKINGFAILED = 133,
 
             /// <summary>
             /// Enum CARRIERCANCELREFUSED for value: CARRIER_CANCEL_REFUSED
             /// </summary>
-            CARRIERCANCELREFUSED = 133,
+            CARRIERCANCELREFUSED = 134,
 
             /// <summary>
             /// Enum CARRIERWEBRINQBOOKINGFAILED for value: CARRIER_WEBRINQ_BOOKING_FAILED
             /// </summary>
-            CARRIERWEBRINQBOOKINGFAILED = 134,
+            CARRIERWEBRINQBOOKINGFAILED = 135,
 
             /// <summary>
             /// Enum CARRIERORLENPACZKABOOKINGFAILED for value: CARRIER_ORLEN_PACZKA_BOOKING_FAILED
             /// </summary>
-            CARRIERORLENPACZKABOOKINGFAILED = 135,
+            CARRIERORLENPACZKABOOKINGFAILED = 136,
 
             /// <summary>
             /// Enum CARRIERHERMESDEBOOKINGFAILED for value: CARRIER_HERMES_DE_BOOKING_FAILED
             /// </summary>
-            CARRIERHERMESDEBOOKINGFAILED = 136,
+            CARRIERHERMESDEBOOKINGFAILED = 137,
 
             /// <summary>
             /// Enum CARRIERPOCZTAPOLSKABOOKINGFAILED for value: CARRIER_POCZTA_POLSKA_BOOKING_FAILED
             /// </summary>
-            CARRIERPOCZTAPOLSKABOOKINGFAILED = 137,
+            CARRIERPOCZTAPOLSKABOOKINGFAILED = 138,
 
             /// <summary>
             /// Enum CARRIERTRACKINGWEBHOOKREGISTRATIONFAILED for value: CARRIER_TRACKING_WEBHOOK_REGISTRATION_FAILED
             /// </summary>
-            CARRIERTRACKINGWEBHOOKREGISTRATIONFAILED = 138,
+            CARRIERTRACKINGWEBHOOKREGISTRATIONFAILED = 139,
 
             /// <summary>
             /// Enum CARRIERCUSTOMSUNSUPPORTEDPRODUCT for value: CARRIER_CUSTOMS_UNSUPPORTED_PRODUCT
             /// </summary>
-            CARRIERCUSTOMSUNSUPPORTEDPRODUCT = 139,
+            CARRIERCUSTOMSUNSUPPORTEDPRODUCT = 140,
 
             /// <summary>
             /// Enum CARRIERCUSTOMSINCOMPLETE for value: CARRIER_CUSTOMS_INCOMPLETE
             /// </summary>
-            CARRIERCUSTOMSINCOMPLETE = 140,
+            CARRIERCUSTOMSINCOMPLETE = 141,
 
             /// <summary>
             /// Enum CARRIERREQUESTNOTFOUND for value: CARRIER_REQUEST_NOT_FOUND
             /// </summary>
-            CARRIERREQUESTNOTFOUND = 141,
+            CARRIERREQUESTNOTFOUND = 142,
 
             /// <summary>
             /// Enum CARRIERREQUESTLOCKED for value: CARRIER_REQUEST_LOCKED
             /// </summary>
-            CARRIERREQUESTLOCKED = 142,
+            CARRIERREQUESTLOCKED = 143,
 
             /// <summary>
             /// Enum CARRIERREQUESTDISPATCHFAILED for value: CARRIER_REQUEST_DISPATCH_FAILED
             /// </summary>
-            CARRIERREQUESTDISPATCHFAILED = 143,
+            CARRIERREQUESTDISPATCHFAILED = 144,
 
             /// <summary>
             /// Enum SHIPPINGRULENOTFOUND for value: SHIPPING_RULE_NOT_FOUND
             /// </summary>
-            SHIPPINGRULENOTFOUND = 144,
+            SHIPPINGRULENOTFOUND = 145,
 
             /// <summary>
             /// Enum SHIPPINGRULEINVALID for value: SHIPPING_RULE_INVALID
             /// </summary>
-            SHIPPINGRULEINVALID = 145,
+            SHIPPINGRULEINVALID = 146,
 
             /// <summary>
             /// Enum ADDRESSNOTFOUND for value: ADDRESS_NOT_FOUND
             /// </summary>
-            ADDRESSNOTFOUND = 146,
+            ADDRESSNOTFOUND = 147,
 
             /// <summary>
             /// Enum ORDERNOTFOUND for value: ORDER_NOT_FOUND
             /// </summary>
-            ORDERNOTFOUND = 147,
+            ORDERNOTFOUND = 148,
 
             /// <summary>
             /// Enum ORDEREXISTS for value: ORDER_EXISTS
             /// </summary>
-            ORDEREXISTS = 148,
+            ORDEREXISTS = 149,
 
             /// <summary>
             /// Enum ORDERCHANNELNOTFOUND for value: ORDER_CHANNEL_NOT_FOUND
             /// </summary>
-            ORDERCHANNELNOTFOUND = 149,
+            ORDERCHANNELNOTFOUND = 150,
 
             /// <summary>
             /// Enum ORDERCHANNELCONFIGINVALID for value: ORDER_CHANNEL_CONFIG_INVALID
             /// </summary>
-            ORDERCHANNELCONFIGINVALID = 150,
+            ORDERCHANNELCONFIGINVALID = 151,
 
             /// <summary>
             /// Enum ORDERCHANNELRATESONLY for value: ORDER_CHANNEL_RATES_ONLY
             /// </summary>
-            ORDERCHANNELRATESONLY = 151,
+            ORDERCHANNELRATESONLY = 152,
 
             /// <summary>
             /// Enum INTEGRATIONNOTCONFIGURED for value: INTEGRATION_NOT_CONFIGURED
             /// </summary>
-            INTEGRATIONNOTCONFIGURED = 152,
+            INTEGRATIONNOTCONFIGURED = 153,
 
             /// <summary>
             /// Enum INSTALLATIONNOTFOUND for value: INSTALLATION_NOT_FOUND
             /// </summary>
-            INSTALLATIONNOTFOUND = 153,
+            INSTALLATIONNOTFOUND = 154,
 
             /// <summary>
             /// Enum WEBHOOKSIGNATUREINVALID for value: WEBHOOK_SIGNATURE_INVALID
             /// </summary>
-            WEBHOOKSIGNATUREINVALID = 154,
+            WEBHOOKSIGNATUREINVALID = 155,
 
             /// <summary>
             /// Enum WEBHOOKPAYLOADINVALID for value: WEBHOOK_PAYLOAD_INVALID
             /// </summary>
-            WEBHOOKPAYLOADINVALID = 155,
+            WEBHOOKPAYLOADINVALID = 156,
 
             /// <summary>
             /// Enum SHOPIFYPENDINGINSTALLNOTFOUND for value: SHOPIFY_PENDING_INSTALL_NOT_FOUND
             /// </summary>
-            SHOPIFYPENDINGINSTALLNOTFOUND = 156,
+            SHOPIFYPENDINGINSTALLNOTFOUND = 157,
 
             /// <summary>
             /// Enum SHOPIFYPENDINGINSTALLEXPIRED for value: SHOPIFY_PENDING_INSTALL_EXPIRED
             /// </summary>
-            SHOPIFYPENDINGINSTALLEXPIRED = 157,
+            SHOPIFYPENDINGINSTALLEXPIRED = 158,
 
             /// <summary>
             /// Enum SHOPALREADYCONNECTED for value: SHOP_ALREADY_CONNECTED
             /// </summary>
-            SHOPALREADYCONNECTED = 158,
+            SHOPALREADYCONNECTED = 159,
 
             /// <summary>
             /// Enum SHOPCLAIMEDBYANOTHERORG for value: SHOP_CLAIMED_BY_ANOTHER_ORG
             /// </summary>
-            SHOPCLAIMEDBYANOTHERORG = 159,
+            SHOPCLAIMEDBYANOTHERORG = 160,
 
             /// <summary>
             /// Enum WOOCOMMERCECONNECTFAILED for value: WOOCOMMERCE_CONNECT_FAILED
             /// </summary>
-            WOOCOMMERCECONNECTFAILED = 160,
+            WOOCOMMERCECONNECTFAILED = 161,
 
             /// <summary>
             /// Enum WOOCOMMERCEAUTHSTATEINVALID for value: WOOCOMMERCE_AUTH_STATE_INVALID
             /// </summary>
-            WOOCOMMERCEAUTHSTATEINVALID = 161,
+            WOOCOMMERCEAUTHSTATEINVALID = 162,
 
             /// <summary>
             /// Enum CHECKOUTTOKENINVALID for value: CHECKOUT_TOKEN_INVALID
             /// </summary>
-            CHECKOUTTOKENINVALID = 162,
+            CHECKOUTTOKENINVALID = 163,
 
             /// <summary>
             /// Enum ORDERCHANNELTYPEUNSUPPORTED for value: ORDER_CHANNEL_TYPE_UNSUPPORTED
             /// </summary>
-            ORDERCHANNELTYPEUNSUPPORTED = 163,
+            ORDERCHANNELTYPEUNSUPPORTED = 164,
 
             /// <summary>
             /// Enum PRINTERNOTFOUND for value: PRINTER_NOT_FOUND
             /// </summary>
-            PRINTERNOTFOUND = 164,
+            PRINTERNOTFOUND = 165,
 
             /// <summary>
             /// Enum PRINTEROFFLINE for value: PRINTER_OFFLINE
             /// </summary>
-            PRINTEROFFLINE = 165,
+            PRINTEROFFLINE = 166,
 
             /// <summary>
             /// Enum PRINTERAUTHTIMEOUT for value: PRINTER_AUTH_TIMEOUT
             /// </summary>
-            PRINTERAUTHTIMEOUT = 166,
+            PRINTERAUTHTIMEOUT = 167,
 
             /// <summary>
             /// Enum PRINTERJOBNOTFOUND for value: PRINTER_JOB_NOT_FOUND
             /// </summary>
-            PRINTERJOBNOTFOUND = 167,
+            PRINTERJOBNOTFOUND = 168,
 
             /// <summary>
             /// Enum ORGINTEGRATIONNOTFOUND for value: ORG_INTEGRATION_NOT_FOUND
             /// </summary>
-            ORGINTEGRATIONNOTFOUND = 168,
+            ORGINTEGRATIONNOTFOUND = 169,
 
             /// <summary>
             /// Enum ORGWEBHOOKNOTFOUND for value: ORG_WEBHOOK_NOT_FOUND
             /// </summary>
-            ORGWEBHOOKNOTFOUND = 169,
+            ORGWEBHOOKNOTFOUND = 170,
 
             /// <summary>
             /// Enum AUTOMATIONNOTFOUND for value: AUTOMATION_NOT_FOUND
             /// </summary>
-            AUTOMATIONNOTFOUND = 170,
+            AUTOMATIONNOTFOUND = 171,
 
             /// <summary>
             /// Enum AUTOMATIONINVALID for value: AUTOMATION_INVALID
             /// </summary>
-            AUTOMATIONINVALID = 171,
+            AUTOMATIONINVALID = 172,
 
             /// <summary>
             /// Enum ZIPPYDISABLED for value: ZIPPY_DISABLED
             /// </summary>
-            ZIPPYDISABLED = 172,
+            ZIPPYDISABLED = 173,
 
             /// <summary>
             /// Enum CONVERSATIONNOTFOUND for value: CONVERSATION_NOT_FOUND
             /// </summary>
-            CONVERSATIONNOTFOUND = 173,
+            CONVERSATIONNOTFOUND = 174,
 
             /// <summary>
             /// Enum FILTERINVALID for value: FILTER_INVALID
             /// </summary>
-            FILTERINVALID = 174,
+            FILTERINVALID = 175,
 
             /// <summary>
             /// Enum SAVEDVIEWNOTFOUND for value: SAVED_VIEW_NOT_FOUND
             /// </summary>
-            SAVEDVIEWNOTFOUND = 175,
+            SAVEDVIEWNOTFOUND = 176,
 
             /// <summary>
             /// Enum SAVEDVIEWLIMITREACHED for value: SAVED_VIEW_LIMIT_REACHED
             /// </summary>
-            SAVEDVIEWLIMITREACHED = 176,
+            SAVEDVIEWLIMITREACHED = 177,
 
             /// <summary>
             /// Enum ADMINFORBIDDEN for value: ADMIN_FORBIDDEN
             /// </summary>
-            ADMINFORBIDDEN = 177,
+            ADMINFORBIDDEN = 178,
 
             /// <summary>
             /// Enum JOBHANDLERNOTREGISTERED for value: JOB_HANDLER_NOT_REGISTERED
             /// </summary>
-            JOBHANDLERNOTREGISTERED = 178,
+            JOBHANDLERNOTREGISTERED = 179,
 
             /// <summary>
             /// Enum JOBQUEUENOTCONFIGURED for value: JOB_QUEUE_NOT_CONFIGURED
             /// </summary>
-            JOBQUEUENOTCONFIGURED = 179,
+            JOBQUEUENOTCONFIGURED = 180,
 
             /// <summary>
             /// Enum JOBENQUEUEFAILED for value: JOB_ENQUEUE_FAILED
             /// </summary>
-            JOBENQUEUEFAILED = 180,
+            JOBENQUEUEFAILED = 181,
 
             /// <summary>
             /// Enum JOBPAYLOADINVALID for value: JOB_PAYLOAD_INVALID
             /// </summary>
-            JOBPAYLOADINVALID = 181,
+            JOBPAYLOADINVALID = 182,
 
             /// <summary>
             /// Enum EMAILSENDFAILED for value: EMAIL_SEND_FAILED
             /// </summary>
-            EMAILSENDFAILED = 182,
+            EMAILSENDFAILED = 183,
 
             /// <summary>
             /// Enum INTEGRATIONDELIVERYFAILED for value: INTEGRATION_DELIVERY_FAILED
             /// </summary>
-            INTEGRATIONDELIVERYFAILED = 183,
+            INTEGRATIONDELIVERYFAILED = 184,
 
             /// <summary>
             /// Enum WEBHOOKDELIVERYFAILED for value: WEBHOOK_DELIVERY_FAILED
             /// </summary>
-            WEBHOOKDELIVERYFAILED = 184,
+            WEBHOOKDELIVERYFAILED = 185,
 
             /// <summary>
             /// Enum DOCUMENTGENERATIONFAILED for value: DOCUMENT_GENERATION_FAILED
             /// </summary>
-            DOCUMENTGENERATIONFAILED = 185,
+            DOCUMENTGENERATIONFAILED = 186,
 
             /// <summary>
             /// Enum AIUNAVAILABLE for value: AI_UNAVAILABLE
             /// </summary>
-            AIUNAVAILABLE = 186,
+            AIUNAVAILABLE = 187,
 
             /// <summary>
             /// Enum MIGRATIONPROVIDERUNKNOWN for value: MIGRATION_PROVIDER_UNKNOWN
             /// </summary>
-            MIGRATIONPROVIDERUNKNOWN = 187,
+            MIGRATIONPROVIDERUNKNOWN = 188,
 
             /// <summary>
             /// Enum MIGRATIONSOURCETOKENINVALID for value: MIGRATION_SOURCE_TOKEN_INVALID
             /// </summary>
-            MIGRATIONSOURCETOKENINVALID = 188,
+            MIGRATIONSOURCETOKENINVALID = 189,
 
             /// <summary>
             /// Enum MIGRATIONSOURCEUNREACHABLE for value: MIGRATION_SOURCE_UNREACHABLE
             /// </summary>
-            MIGRATIONSOURCEUNREACHABLE = 189,
+            MIGRATIONSOURCEUNREACHABLE = 190,
 
             /// <summary>
             /// Enum MIGRATIONNOTFOUND for value: MIGRATION_NOT_FOUND
             /// </summary>
-            MIGRATIONNOTFOUND = 190,
+            MIGRATIONNOTFOUND = 191,
 
             /// <summary>
             /// Enum MIGRATIONINPROGRESS for value: MIGRATION_IN_PROGRESS
             /// </summary>
-            MIGRATIONINPROGRESS = 191,
+            MIGRATIONINPROGRESS = 192,
 
             /// <summary>
             /// Enum WMSCONNECTIONNOTFOUND for value: WMS_CONNECTION_NOT_FOUND
             /// </summary>
-            WMSCONNECTIONNOTFOUND = 192,
+            WMSCONNECTIONNOTFOUND = 193,
 
             /// <summary>
             /// Enum WMSCONNECTIONCONFIGINVALID for value: WMS_CONNECTION_CONFIG_INVALID
             /// </summary>
-            WMSCONNECTIONCONFIGINVALID = 193,
+            WMSCONNECTIONCONFIGINVALID = 194,
 
             /// <summary>
             /// Enum WMSCONNECTIONDISABLED for value: WMS_CONNECTION_DISABLED
             /// </summary>
-            WMSCONNECTIONDISABLED = 194,
+            WMSCONNECTIONDISABLED = 195,
 
             /// <summary>
             /// Enum WMSACCOUNTMISMATCH for value: WMS_ACCOUNT_MISMATCH
             /// </summary>
-            WMSACCOUNTMISMATCH = 195,
+            WMSACCOUNTMISMATCH = 196,
 
             /// <summary>
             /// Enum WMSHOSTIDUNMAPPED for value: WMS_HOST_ID_UNMAPPED
             /// </summary>
-            WMSHOSTIDUNMAPPED = 196,
+            WMSHOSTIDUNMAPPED = 197,
 
             /// <summary>
             /// Enum WMSSERVICEPOINTREQUIRED for value: WMS_SERVICE_POINT_REQUIRED
             /// </summary>
-            WMSSERVICEPOINTREQUIRED = 197,
+            WMSSERVICEPOINTREQUIRED = 198,
 
             /// <summary>
             /// Enum WMSDANGEROUSGOODSUNSUPPORTED for value: WMS_DANGEROUS_GOODS_UNSUPPORTED
             /// </summary>
-            WMSDANGEROUSGOODSUNSUPPORTED = 198,
+            WMSDANGEROUSGOODSUNSUPPORTED = 199,
 
             /// <summary>
             /// Enum WMSLABELINPROGRESS for value: WMS_LABEL_IN_PROGRESS
             /// </summary>
-            WMSLABELINPROGRESS = 199,
+            WMSLABELINPROGRESS = 200,
 
             /// <summary>
             /// Enum WMSLABELALREADYBOOKED for value: WMS_LABEL_ALREADY_BOOKED
             /// </summary>
-            WMSLABELALREADYBOOKED = 200,
+            WMSLABELALREADYBOOKED = 201,
 
             /// <summary>
             /// Enum WMSPROVIDERCREDENTIALSINVALID for value: WMS_PROVIDER_CREDENTIALS_INVALID
             /// </summary>
-            WMSPROVIDERCREDENTIALSINVALID = 201,
+            WMSPROVIDERCREDENTIALSINVALID = 202,
 
             /// <summary>
             /// Enum WMSPROVIDERREQUESTFAILED for value: WMS_PROVIDER_REQUEST_FAILED
             /// </summary>
-            WMSPROVIDERREQUESTFAILED = 202,
+            WMSPROVIDERREQUESTFAILED = 203,
 
             /// <summary>
             /// Enum WMSLABELCOUNTMISMATCH for value: WMS_LABEL_COUNT_MISMATCH
             /// </summary>
-            WMSLABELCOUNTMISMATCH = 203,
+            WMSLABELCOUNTMISMATCH = 204,
 
             /// <summary>
             /// Enum DATAEXPORTNOTFOUND for value: DATA_EXPORT_NOT_FOUND
             /// </summary>
-            DATAEXPORTNOTFOUND = 204,
+            DATAEXPORTNOTFOUND = 205,
 
             /// <summary>
             /// Enum DATAEXPORTINPROGRESS for value: DATA_EXPORT_IN_PROGRESS
             /// </summary>
-            DATAEXPORTINPROGRESS = 205,
+            DATAEXPORTINPROGRESS = 206,
 
             /// <summary>
             /// Enum DATAEXPORTNOTREADY for value: DATA_EXPORT_NOT_READY
             /// </summary>
-            DATAEXPORTNOTREADY = 206,
+            DATAEXPORTNOTREADY = 207,
 
             /// <summary>
             /// Enum DATAEXPORTEXPIRED for value: DATA_EXPORT_EXPIRED
             /// </summary>
-            DATAEXPORTEXPIRED = 207,
+            DATAEXPORTEXPIRED = 208,
 
             /// <summary>
             /// Enum DATAEXPORTFAILED for value: DATA_EXPORT_FAILED
             /// </summary>
-            DATAEXPORTFAILED = 208
+            DATAEXPORTFAILED = 209
         }
 
         /// <summary>
@@ -1434,6 +1439,9 @@ namespace Zippendo.Model
 
             if (value.Equals("SHIPMENT_SERVICE_POINT_REQUIRED"))
                 return CodeEnum.SHIPMENTSERVICEPOINTREQUIRED;
+
+            if (value.Equals("SHIPMENT_ADDRESS_INCOMPLETE"))
+                return CodeEnum.SHIPMENTADDRESSINCOMPLETE;
 
             if (value.Equals("SHIPMENT_SEND_NOT_ATTEMPTED"))
                 return CodeEnum.SHIPMENTSENDNOTATTEMPTED;
@@ -2069,6 +2077,9 @@ namespace Zippendo.Model
             if (value.Equals("SHIPMENT_SERVICE_POINT_REQUIRED"))
                 return CodeEnum.SHIPMENTSERVICEPOINTREQUIRED;
 
+            if (value.Equals("SHIPMENT_ADDRESS_INCOMPLETE"))
+                return CodeEnum.SHIPMENTADDRESSINCOMPLETE;
+
             if (value.Equals("SHIPMENT_SEND_NOT_ATTEMPTED"))
                 return CodeEnum.SHIPMENTSENDNOTATTEMPTED;
 
@@ -2703,6 +2714,9 @@ namespace Zippendo.Model
 
             if (value == CodeEnum.SHIPMENTSERVICEPOINTREQUIRED)
                 return "SHIPMENT_SERVICE_POINT_REQUIRED";
+
+            if (value == CodeEnum.SHIPMENTADDRESSINCOMPLETE)
+                return "SHIPMENT_ADDRESS_INCOMPLETE";
 
             if (value == CodeEnum.SHIPMENTSENDNOTATTEMPTED)
                 return "SHIPMENT_SEND_NOT_ATTEMPTED";

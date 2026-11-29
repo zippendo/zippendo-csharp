@@ -35,11 +35,13 @@ namespace Zippendo.Model
         /// </summary>
         /// <param name="id">Return shipping rule ID</param>
         /// <param name="name">Return shipping rule name</param>
+        /// <param name="internalName">Return shipping rule&#39;s internal name</param>
         [JsonConstructor]
-        public ListShippingRules200ResponseDataInnerReturnShippingRule(string id, string name)
+        public ListShippingRules200ResponseDataInnerReturnShippingRule(string id, string name, string? internalName = default)
         {
             Id = id;
             Name = name;
+            InternalName = internalName;
             OnCreated();
         }
 
@@ -62,6 +64,14 @@ namespace Zippendo.Model
         public string Name { get; set; }
 
         /// <summary>
+        /// Return shipping rule&#39;s internal name
+        /// </summary>
+        /// <value>Return shipping rule&#39;s internal name</value>
+        /* <example>GLS retur DK</example> */
+        [JsonPropertyName("internalName")]
+        public string? InternalName { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -71,6 +81,7 @@ namespace Zippendo.Model
             sb.Append("class ListShippingRules200ResponseDataInnerReturnShippingRule {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  InternalName: ").Append(InternalName).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -110,6 +121,7 @@ namespace Zippendo.Model
 
             Option<string?> id = default;
             Option<string?> name = default;
+            Option<string?> internalName = default;
 
             while (utf8JsonReader.Read())
             {
@@ -132,6 +144,9 @@ namespace Zippendo.Model
                         case "name":
                             name = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "internalName":
+                            internalName = new Option<string?>(utf8JsonReader.GetString());
+                            break;
                         default:
                             break;
                     }
@@ -144,13 +159,16 @@ namespace Zippendo.Model
             if (!name.IsSet)
                 throw new ArgumentException("Property is required for class ListShippingRules200ResponseDataInnerReturnShippingRule.", nameof(name));
 
+            if (!internalName.IsSet)
+                throw new ArgumentException("Property is required for class ListShippingRules200ResponseDataInnerReturnShippingRule.", nameof(internalName));
+
             if (id.IsSet && id.Value == null)
                 throw new ArgumentNullException(nameof(id), "Property is not nullable for class ListShippingRules200ResponseDataInnerReturnShippingRule.");
 
             if (name.IsSet && name.Value == null)
                 throw new ArgumentNullException(nameof(name), "Property is not nullable for class ListShippingRules200ResponseDataInnerReturnShippingRule.");
 
-            return new ListShippingRules200ResponseDataInnerReturnShippingRule(id.Value!, name.Value!);
+            return new ListShippingRules200ResponseDataInnerReturnShippingRule(id.Value!, name.Value!, internalName.Value!);
         }
 
         /// <summary>
@@ -186,6 +204,11 @@ namespace Zippendo.Model
             writer.WriteString("id", listShippingRules200ResponseDataInnerReturnShippingRule.Id);
 
             writer.WriteString("name", listShippingRules200ResponseDataInnerReturnShippingRule.Name);
+
+            if (listShippingRules200ResponseDataInnerReturnShippingRule.InternalName != null)
+                writer.WriteString("internalName", listShippingRules200ResponseDataInnerReturnShippingRule.InternalName);
+            else
+                writer.WriteNull("internalName");
         }
     }
 }

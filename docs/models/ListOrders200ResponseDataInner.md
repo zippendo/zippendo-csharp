@@ -17,6 +17,9 @@ Name | Type | Description | Notes
 **SubtotalAmount** | **decimal** | Order subtotal before shipping and tax. | [optional] 
 **TotalAmount** | **decimal** | Order grand total. | [optional] 
 **Currency** | **string** | ISO 4217 currency code. | [optional] 
+**Destination** | [**ListOrders200ResponseDataInnerDestination**](ListOrders200ResponseDataInnerDestination.md) |  | 
+**ShippingRule** | [**ListOrders200ResponseDataInnerShippingRule**](ListOrders200ResponseDataInnerShippingRule.md) |  | 
+**TrackingStatus** | **string** | Where the order&#39;s parcels are, from the tracking of its outbound shipments. With several shipments, an exception or a return shows first, then the shipment furthest behind. Left out while part of the order is not sent yet or has no tracking status. | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)
 

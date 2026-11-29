@@ -167,6 +167,14 @@ namespace Zippendo.Client
                 return CreateShippingRuleRequest.DirectionEnumToJsonValue(createShippingRuleRequestDirectionEnum);
             if (obj is CreateShippingRuleRequest.AutoPrintTriggerEnum createShippingRuleRequestAutoPrintTriggerEnum)
                 return CreateShippingRuleRequest.AutoPrintTriggerEnumToJsonValue(createShippingRuleRequestAutoPrintTriggerEnum);
+            if (obj is CreateShippingRuleRequestAvailabilityInnerOneOf.TypeEnum createShippingRuleRequestAvailabilityInnerOneOfTypeEnum)
+                return CreateShippingRuleRequestAvailabilityInnerOneOf.TypeEnumToJsonValue(createShippingRuleRequestAvailabilityInnerOneOfTypeEnum);
+            if (obj is CreateShippingRuleRequestAvailabilityInnerOneOf.MatchEnum createShippingRuleRequestAvailabilityInnerOneOfMatchEnum)
+                return CreateShippingRuleRequestAvailabilityInnerOneOf.MatchEnumToJsonValue(createShippingRuleRequestAvailabilityInnerOneOfMatchEnum);
+            if (obj is CreateShippingRuleRequestAvailabilityInnerOneOf1.TypeEnum createShippingRuleRequestAvailabilityInnerOneOf1TypeEnum)
+                return CreateShippingRuleRequestAvailabilityInnerOneOf1.TypeEnumToJsonValue(createShippingRuleRequestAvailabilityInnerOneOf1TypeEnum);
+            if (obj is CreateShippingRuleRequestAvailabilityInnerOneOf1.MatchEnum createShippingRuleRequestAvailabilityInnerOneOf1MatchEnum)
+                return CreateShippingRuleRequestAvailabilityInnerOneOf1.MatchEnumToJsonValue(createShippingRuleRequestAvailabilityInnerOneOf1MatchEnum);
             if (obj is CreateShippingRuleRequestConditionsInnerOneOf.TypeEnum createShippingRuleRequestConditionsInnerOneOfTypeEnum)
                 return CreateShippingRuleRequestConditionsInnerOneOf.TypeEnumToJsonValue(createShippingRuleRequestConditionsInnerOneOfTypeEnum);
             if (obj is CreateShippingRuleRequestConditionsInnerOneOf1.TypeEnum createShippingRuleRequestConditionsInnerOneOf1TypeEnum)
@@ -221,18 +229,30 @@ namespace Zippendo.Client
                 return ListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInner.ServicePointSelectionEnumToJsonValue(listOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInnerServicePointSelectionEnum);
             if (obj is ListOrders200ResponseDataInner.StatusEnum listOrders200ResponseDataInnerStatusEnum)
                 return ListOrders200ResponseDataInner.StatusEnumToJsonValue(listOrders200ResponseDataInnerStatusEnum);
+            if (obj is ListOrders200ResponseDataInner.TrackingStatusEnum listOrders200ResponseDataInnerTrackingStatusEnum)
+                return ListOrders200ResponseDataInner.TrackingStatusEnumToJsonValue(listOrders200ResponseDataInnerTrackingStatusEnum);
             if (obj is ListOrders200ResponseDataInnerOrderChannel.TypeEnum listOrders200ResponseDataInnerOrderChannelTypeEnum)
                 return ListOrders200ResponseDataInnerOrderChannel.TypeEnumToJsonValue(listOrders200ResponseDataInnerOrderChannelTypeEnum);
             if (obj is ListShipments200ResponseDataInner.TypeEnum listShipments200ResponseDataInnerTypeEnum)
                 return ListShipments200ResponseDataInner.TypeEnumToJsonValue(listShipments200ResponseDataInnerTypeEnum);
             if (obj is ListShipments200ResponseDataInner.StatusEnum listShipments200ResponseDataInnerStatusEnum)
                 return ListShipments200ResponseDataInner.StatusEnumToJsonValue(listShipments200ResponseDataInnerStatusEnum);
+            if (obj is ListShipments200ResponseDataInner.TrackingStatusEnum listShipments200ResponseDataInnerTrackingStatusEnum)
+                return ListShipments200ResponseDataInner.TrackingStatusEnumToJsonValue(listShipments200ResponseDataInnerTrackingStatusEnum);
             if (obj is ListShipments200ResponseDataInnerAddress.AddressTypesEnum listShipments200ResponseDataInnerAddressAddressTypesEnum)
                 return ListShipments200ResponseDataInnerAddress.AddressTypesEnumToJsonValue(listShipments200ResponseDataInnerAddressAddressTypesEnum);
             if (obj is ListShippingRules200ResponseDataInner.AutoPrintTriggerEnum listShippingRules200ResponseDataInnerAutoPrintTriggerEnum)
                 return ListShippingRules200ResponseDataInner.AutoPrintTriggerEnumToJsonValue(listShippingRules200ResponseDataInnerAutoPrintTriggerEnum);
             if (obj is ListShippingRules200ResponseDataInner.DirectionEnum listShippingRules200ResponseDataInnerDirectionEnum)
                 return ListShippingRules200ResponseDataInner.DirectionEnumToJsonValue(listShippingRules200ResponseDataInnerDirectionEnum);
+            if (obj is ListShippingRules200ResponseDataInnerAvailabilityInnerOneOf.TypeEnum listShippingRules200ResponseDataInnerAvailabilityInnerOneOfTypeEnum)
+                return ListShippingRules200ResponseDataInnerAvailabilityInnerOneOf.TypeEnumToJsonValue(listShippingRules200ResponseDataInnerAvailabilityInnerOneOfTypeEnum);
+            if (obj is ListShippingRules200ResponseDataInnerAvailabilityInnerOneOf.MatchEnum listShippingRules200ResponseDataInnerAvailabilityInnerOneOfMatchEnum)
+                return ListShippingRules200ResponseDataInnerAvailabilityInnerOneOf.MatchEnumToJsonValue(listShippingRules200ResponseDataInnerAvailabilityInnerOneOfMatchEnum);
+            if (obj is ListShippingRules200ResponseDataInnerAvailabilityInnerOneOf1.TypeEnum listShippingRules200ResponseDataInnerAvailabilityInnerOneOf1TypeEnum)
+                return ListShippingRules200ResponseDataInnerAvailabilityInnerOneOf1.TypeEnumToJsonValue(listShippingRules200ResponseDataInnerAvailabilityInnerOneOf1TypeEnum);
+            if (obj is ListShippingRules200ResponseDataInnerAvailabilityInnerOneOf1.MatchEnum listShippingRules200ResponseDataInnerAvailabilityInnerOneOf1MatchEnum)
+                return ListShippingRules200ResponseDataInnerAvailabilityInnerOneOf1.MatchEnumToJsonValue(listShippingRules200ResponseDataInnerAvailabilityInnerOneOf1MatchEnum);
             if (obj is ListShippingRules200ResponseDataInnerConditionsInnerOneOf.TypeEnum listShippingRules200ResponseDataInnerConditionsInnerOneOfTypeEnum)
                 return ListShippingRules200ResponseDataInnerConditionsInnerOneOf.TypeEnumToJsonValue(listShippingRules200ResponseDataInnerConditionsInnerOneOfTypeEnum);
             if (obj is ListShippingRules200ResponseDataInnerConditionsInnerOneOf1.TypeEnum listShippingRules200ResponseDataInnerConditionsInnerOneOf1TypeEnum)

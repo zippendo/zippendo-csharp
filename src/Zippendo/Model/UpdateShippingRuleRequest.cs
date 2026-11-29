@@ -34,6 +34,7 @@ namespace Zippendo.Model
         /// Initializes a new instance of the <see cref="UpdateShippingRuleRequest" /> class.
         /// </summary>
         /// <param name="name">Shipping rule name</param>
+        /// <param name="internalName">Your own label for the rule in lists and pickers; blank clears it. Checkout shows &#x60;name&#x60;, never this.</param>
         /// <param name="description">Optional description</param>
         /// <param name="translations">Checkout name and description per language; a blank field falls back to the rule&#39;s own text</param>
         /// <param name="direction">Whether this rule is for outbound or inbound (return) shipments</param>
@@ -49,7 +50,8 @@ namespace Zippendo.Model
         /// <param name="maxWeight">Maximum allowed weight in kg</param>
         /// <param name="minOrderValue">Minimum required order value in currency units</param>
         /// <param name="maxOrderValue">Maximum allowed order value in currency units</param>
-        /// <param name="conditions">Rule conditions (weight/price/quantity)</param>
+        /// <param name="conditions">Price tiers; the cheapest tier the cart meets prices the rate</param>
+        /// <param name="availability">Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.</param>
         /// <param name="generateProformaInvoice">Generate proforma invoice for shipments</param>
         /// <param name="generateCommercialInvoice">Generate commercial invoice for international shipments</param>
         /// <param name="generatePackingList">Generate a packing slip with parcel and item details</param>
@@ -62,9 +64,10 @@ namespace Zippendo.Model
         /// <param name="autoCreateReturnShipment">Automatically create and send a return shipment on dispatch</param>
         /// <param name="brandId">Brand this record is assigned to; null (or omitted outside a brand session) keeps it organization-wide</param>
         [JsonConstructor]
-        public UpdateShippingRuleRequest(Option<string?> name = default, Option<string?> description = default, Option<Dictionary<string, CreateShippingRuleRequestTranslationsValue>?> translations = default, Option<DirectionEnum?> direction = default, Option<string?> carrierId = default, Option<string?> productId = default, Option<List<string>?> services = default, Option<Dictionary<string, CreateShippingRuleRequestAdditionalParametersValue>?> additionalParameters = default, Option<string?> addressId = default, Option<List<string>?> receivingCountries = default, Option<bool?> emailNotification = default, Option<bool?> phoneNotification = default, Option<decimal?> minWeight = default, Option<decimal?> maxWeight = default, Option<decimal?> minOrderValue = default, Option<decimal?> maxOrderValue = default, Option<List<CreateShippingRuleRequestConditionsInner>?> conditions = default, Option<bool?> generateProformaInvoice = default, Option<bool?> generateCommercialInvoice = default, Option<bool?> generatePackingList = default, Option<bool?> autoPrintLabels = default, Option<bool?> autoPrintDocuments = default, Option<AutoPrintTriggerEnum?> autoPrintTrigger = default, Option<string?> labelPrinterId = default, Option<string?> documentPrinterId = default, Option<string?> returnShippingRuleId = default, Option<bool?> autoCreateReturnShipment = default, Option<string?> brandId = default)
+        public UpdateShippingRuleRequest(Option<string?> name = default, Option<string?> internalName = default, Option<string?> description = default, Option<Dictionary<string, CreateShippingRuleRequestTranslationsValue>?> translations = default, Option<DirectionEnum?> direction = default, Option<string?> carrierId = default, Option<string?> productId = default, Option<List<string>?> services = default, Option<Dictionary<string, CreateShippingRuleRequestAdditionalParametersValue>?> additionalParameters = default, Option<string?> addressId = default, Option<List<string>?> receivingCountries = default, Option<bool?> emailNotification = default, Option<bool?> phoneNotification = default, Option<decimal?> minWeight = default, Option<decimal?> maxWeight = default, Option<decimal?> minOrderValue = default, Option<decimal?> maxOrderValue = default, Option<List<CreateShippingRuleRequestConditionsInner>?> conditions = default, Option<List<CreateShippingRuleRequestAvailabilityInner>?> availability = default, Option<bool?> generateProformaInvoice = default, Option<bool?> generateCommercialInvoice = default, Option<bool?> generatePackingList = default, Option<bool?> autoPrintLabels = default, Option<bool?> autoPrintDocuments = default, Option<AutoPrintTriggerEnum?> autoPrintTrigger = default, Option<string?> labelPrinterId = default, Option<string?> documentPrinterId = default, Option<string?> returnShippingRuleId = default, Option<bool?> autoCreateReturnShipment = default, Option<string?> brandId = default)
         {
             NameOption = name;
+            InternalNameOption = internalName;
             DescriptionOption = description;
             TranslationsOption = translations;
             DirectionOption = direction;
@@ -81,6 +84,7 @@ namespace Zippendo.Model
             MinOrderValueOption = minOrderValue;
             MaxOrderValueOption = maxOrderValue;
             ConditionsOption = conditions;
+            AvailabilityOption = availability;
             GenerateProformaInvoiceOption = generateProformaInvoice;
             GenerateCommercialInvoiceOption = generateCommercialInvoice;
             GeneratePackingListOption = generatePackingList;
@@ -277,6 +281,21 @@ namespace Zippendo.Model
         public string? Name { get { return this.NameOption.Value; } set { this.NameOption = new Option<string?>(value); } }
 
         /// <summary>
+        /// Used to track the state of InternalName
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> InternalNameOption { get; private set; }
+
+        /// <summary>
+        /// Your own label for the rule in lists and pickers; blank clears it. Checkout shows &#x60;name&#x60;, never this.
+        /// </summary>
+        /// <value>Your own label for the rule in lists and pickers; blank clears it. Checkout shows &#x60;name&#x60;, never this.</value>
+        /* <example>GLS DK under 100</example> */
+        [JsonPropertyName("internalName")]
+        public string? InternalName { get { return this.InternalNameOption.Value; } set { this.InternalNameOption = new Option<string?>(value); } }
+
+        /// <summary>
         /// Used to track the state of Description
         /// </summary>
         [JsonIgnore]
@@ -302,7 +321,7 @@ namespace Zippendo.Model
         /// Checkout name and description per language; a blank field falls back to the rule&#39;s own text
         /// </summary>
         /// <value>Checkout name and description per language; a blank field falls back to the rule&#39;s own text</value>
-        /* <example>{&quot;da&quot;:{&quot;name&quot;:&quot;Levering til døren&quot;,&quot;description&quot;:&quot;Leveres inden for 1-2 hverdage&quot;},&quot;de&quot;:{&quot;name&quot;:&quot;Lieferung bis zur Haustür&quot;}}</example> */
+        /* <example>{&quot;da&quot;:{&quot;name&quot;:&quot;Levering til døren&quot;,&quot;description&quot;:&quot;Leveres inden for 1-2 hverdage&quot;},&quot;de&quot;:{&quot;name&quot;:&quot;Lieferung bis zur Haustür&quot;},&quot;es&quot;:{&quot;name&quot;:&quot;Entrega a domicilio&quot;}}</example> */
         [JsonPropertyName("translations")]
         public Dictionary<string, CreateShippingRuleRequestTranslationsValue>? Translations { get { return this.TranslationsOption.Value; } set { this.TranslationsOption = new Option<Dictionary<string, CreateShippingRuleRequestTranslationsValue>?>(value); } }
 
@@ -494,12 +513,27 @@ namespace Zippendo.Model
         public Option<List<CreateShippingRuleRequestConditionsInner>?> ConditionsOption { get; private set; }
 
         /// <summary>
-        /// Rule conditions (weight/price/quantity)
+        /// Price tiers; the cheapest tier the cart meets prices the rate
         /// </summary>
-        /// <value>Rule conditions (weight/price/quantity)</value>
+        /// <value>Price tiers; the cheapest tier the cart meets prices the rate</value>
         /* <example>[{&quot;type&quot;:&quot;flatRate&quot;,&quot;shippingPrice&quot;:39,&quot;currency&quot;:&quot;DKK&quot;}]</example> */
         [JsonPropertyName("conditions")]
         public List<CreateShippingRuleRequestConditionsInner>? Conditions { get { return this.ConditionsOption.Value; } set { this.ConditionsOption = new Option<List<CreateShippingRuleRequestConditionsInner>?>(value); } }
+
+        /// <summary>
+        /// Used to track the state of Availability
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<CreateShippingRuleRequestAvailabilityInner>?> AvailabilityOption { get; private set; }
+
+        /// <summary>
+        /// Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.
+        /// </summary>
+        /// <value>Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.</value>
+        /* <example>[{&quot;type&quot;:&quot;products&quot;,&quot;match&quot;:&quot;containsNone&quot;,&quot;skus&quot;:[&quot;SOFA-*&quot;]}]</example> */
+        [JsonPropertyName("availability")]
+        public List<CreateShippingRuleRequestAvailabilityInner>? Availability { get { return this.AvailabilityOption.Value; } set { this.AvailabilityOption = new Option<List<CreateShippingRuleRequestAvailabilityInner>?>(value); } }
 
         /// <summary>
         /// Used to track the state of GenerateProformaInvoice
@@ -657,6 +691,7 @@ namespace Zippendo.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class UpdateShippingRuleRequest {\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  InternalName: ").Append(InternalName).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Translations: ").Append(Translations).Append("\n");
             sb.Append("  Direction: ").Append(Direction).Append("\n");
@@ -673,6 +708,7 @@ namespace Zippendo.Model
             sb.Append("  MinOrderValue: ").Append(MinOrderValue).Append("\n");
             sb.Append("  MaxOrderValue: ").Append(MaxOrderValue).Append("\n");
             sb.Append("  Conditions: ").Append(Conditions).Append("\n");
+            sb.Append("  Availability: ").Append(Availability).Append("\n");
             sb.Append("  GenerateProformaInvoice: ").Append(GenerateProformaInvoice).Append("\n");
             sb.Append("  GenerateCommercialInvoice: ").Append(GenerateCommercialInvoice).Append("\n");
             sb.Append("  GeneratePackingList: ").Append(GeneratePackingList).Append("\n");
@@ -722,6 +758,7 @@ namespace Zippendo.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string?> name = default;
+            Option<string?> internalName = default;
             Option<string?> description = default;
             Option<Dictionary<string, CreateShippingRuleRequestTranslationsValue>?> translations = default;
             Option<UpdateShippingRuleRequest.DirectionEnum?> direction = default;
@@ -738,6 +775,7 @@ namespace Zippendo.Model
             Option<decimal?> minOrderValue = default;
             Option<decimal?> maxOrderValue = default;
             Option<List<CreateShippingRuleRequestConditionsInner>?> conditions = default;
+            Option<List<CreateShippingRuleRequestAvailabilityInner>?> availability = default;
             Option<bool?> generateProformaInvoice = default;
             Option<bool?> generateCommercialInvoice = default;
             Option<bool?> generatePackingList = default;
@@ -767,6 +805,9 @@ namespace Zippendo.Model
                     {
                         case "name":
                             name = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "internalName":
+                            internalName = new Option<string?>(utf8JsonReader.GetString());
                             break;
                         case "description":
                             description = new Option<string?>(utf8JsonReader.GetString()!);
@@ -817,6 +858,9 @@ namespace Zippendo.Model
                             break;
                         case "conditions":
                             conditions = new Option<List<CreateShippingRuleRequestConditionsInner>?>(JsonSerializer.Deserialize<List<CreateShippingRuleRequestConditionsInner>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "availability":
+                            availability = new Option<List<CreateShippingRuleRequestAvailabilityInner>?>(JsonSerializer.Deserialize<List<CreateShippingRuleRequestAvailabilityInner>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "generateProformaInvoice":
                             generateProformaInvoice = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
@@ -898,6 +942,9 @@ namespace Zippendo.Model
             if (conditions.IsSet && conditions.Value == null)
                 throw new ArgumentNullException(nameof(conditions), "Property is not nullable for class UpdateShippingRuleRequest.");
 
+            if (availability.IsSet && availability.Value == null)
+                throw new ArgumentNullException(nameof(availability), "Property is not nullable for class UpdateShippingRuleRequest.");
+
             if (generateProformaInvoice.IsSet && generateProformaInvoice.Value == null)
                 throw new ArgumentNullException(nameof(generateProformaInvoice), "Property is not nullable for class UpdateShippingRuleRequest.");
 
@@ -919,7 +966,7 @@ namespace Zippendo.Model
             if (autoCreateReturnShipment.IsSet && autoCreateReturnShipment.Value == null)
                 throw new ArgumentNullException(nameof(autoCreateReturnShipment), "Property is not nullable for class UpdateShippingRuleRequest.");
 
-            return new UpdateShippingRuleRequest(name, description, translations, direction, carrierId, productId, services, additionalParameters, addressId, receivingCountries, emailNotification, phoneNotification, minWeight, maxWeight, minOrderValue, maxOrderValue, conditions, generateProformaInvoice, generateCommercialInvoice, generatePackingList, autoPrintLabels, autoPrintDocuments, autoPrintTrigger, labelPrinterId, documentPrinterId, returnShippingRuleId, autoCreateReturnShipment, brandId);
+            return new UpdateShippingRuleRequest(name, internalName, description, translations, direction, carrierId, productId, services, additionalParameters, addressId, receivingCountries, emailNotification, phoneNotification, minWeight, maxWeight, minOrderValue, maxOrderValue, conditions, availability, generateProformaInvoice, generateCommercialInvoice, generatePackingList, autoPrintLabels, autoPrintDocuments, autoPrintTrigger, labelPrinterId, documentPrinterId, returnShippingRuleId, autoCreateReturnShipment, brandId);
         }
 
         /// <summary>
@@ -976,8 +1023,17 @@ namespace Zippendo.Model
             if (updateShippingRuleRequest.ConditionsOption.IsSet && updateShippingRuleRequest.Conditions == null)
                 throw new ArgumentNullException(nameof(updateShippingRuleRequest.Conditions), "Property is required for class UpdateShippingRuleRequest.");
 
+            if (updateShippingRuleRequest.AvailabilityOption.IsSet && updateShippingRuleRequest.Availability == null)
+                throw new ArgumentNullException(nameof(updateShippingRuleRequest.Availability), "Property is required for class UpdateShippingRuleRequest.");
+
             if (updateShippingRuleRequest.NameOption.IsSet)
                 writer.WriteString("name", updateShippingRuleRequest.Name);
+
+            if (updateShippingRuleRequest.InternalNameOption.IsSet)
+                if (updateShippingRuleRequest.InternalNameOption.Value != null)
+                    writer.WriteString("internalName", updateShippingRuleRequest.InternalName);
+                else
+                    writer.WriteNull("internalName");
 
             if (updateShippingRuleRequest.DescriptionOption.IsSet)
                 writer.WriteString("description", updateShippingRuleRequest.Description);
@@ -1047,6 +1103,11 @@ namespace Zippendo.Model
             {
                 writer.WritePropertyName("conditions");
                 JsonSerializer.Serialize(writer, updateShippingRuleRequest.Conditions, jsonSerializerOptions);
+            }
+            if (updateShippingRuleRequest.AvailabilityOption.IsSet)
+            {
+                writer.WritePropertyName("availability");
+                JsonSerializer.Serialize(writer, updateShippingRuleRequest.Availability, jsonSerializerOptions);
             }
             if (updateShippingRuleRequest.GenerateProformaInvoiceOption.IsSet)
                 writer.WriteBoolean("generateProformaInvoice", updateShippingRuleRequest.GenerateProformaInvoiceOption.Value!.Value);

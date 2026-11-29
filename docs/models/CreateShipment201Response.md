@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | Unique shipment identifier. | 
 **Reference** | **string** | Customer-facing shipment reference. | 
-**Parties** | [**List&lt;CreateShipment201ResponsePartiesInner&gt;**](CreateShipment201ResponsePartiesInner.md) | Parties involved in the shipment (sender, receiver, etc.). | 
+**Parties** | [**List&lt;CreateShipment201ResponsePartiesInner&gt;**](CreateShipment201ResponsePartiesInner.md) | Parties involved in the shipment (sender, receiver, etc.). An address taken from an order can have blank fields; the shipment cannot be sent until they are filled in. | 
 **Type** | **string** | Direction of the shipment relative to the organization. | 
 **CarrierSettings** | [**ListShipments200ResponseDataInnerCarrierSettings**](ListShipments200ResponseDataInnerCarrierSettings.md) |  | 
 **Parcels** | [**List&lt;CreateShipment201ResponseParcelsInner&gt;**](CreateShipment201ResponseParcelsInner.md) | Parcels included in the shipment. | 

@@ -40,10 +40,14 @@ namespace Zippendo.Model
         /// <param name="status">Lifecycle status of the shipment.</param>
         /// <param name="createdAt">Timestamp when the shipment was created.</param>
         /// <param name="updatedAt">Timestamp when the shipment was last updated.</param>
+        /// <param name="trackingStatus">The latest tracking status the carrier reported. Left out until the carrier reports one.</param>
         /// <param name="brandId">Brand this record belongs to, or null when it is organization-wide</param>
         /// <param name="address">address</param>
+        /// <param name="origin">origin</param>
+        /// <param name="destination">destination</param>
+        /// <param name="shippingRule">shippingRule</param>
         [JsonConstructor]
-        public ListShipments200ResponseDataInner(string id, string reference, TypeEnum type, ListShipments200ResponseDataInnerCarrierSettings carrierSettings, StatusEnum status, string createdAt, string updatedAt, string? brandId = default, Option<ListShipments200ResponseDataInnerAddress?> address = default)
+        public ListShipments200ResponseDataInner(string id, string reference, TypeEnum type, ListShipments200ResponseDataInnerCarrierSettings carrierSettings, StatusEnum status, string createdAt, string updatedAt, Option<TrackingStatusEnum?> trackingStatus = default, string? brandId = default, Option<ListShipments200ResponseDataInnerAddress?> address = default, ListShipments200ResponseDataInnerOrigin? origin = default, ListShipments200ResponseDataInnerDestination? destination = default, ListShipments200ResponseDataInnerShippingRule? shippingRule = default)
         {
             Id = id;
             Reference = reference;
@@ -52,8 +56,12 @@ namespace Zippendo.Model
             Status = status;
             CreatedAt = createdAt;
             UpdatedAt = updatedAt;
+            TrackingStatusOption = trackingStatus;
             BrandId = brandId;
             AddressOption = address;
+            Origin = origin;
+            Destination = destination;
+            ShippingRule = shippingRule;
             OnCreated();
         }
 
@@ -294,6 +302,186 @@ namespace Zippendo.Model
         public StatusEnum Status { get; set; }
 
         /// <summary>
+        /// The latest tracking status the carrier reported. Left out until the carrier reports one.
+        /// </summary>
+        /// <value>The latest tracking status the carrier reported. Left out until the carrier reports one.</value>
+        public enum TrackingStatusEnum
+        {
+            /// <summary>
+            /// Enum Created for value: created
+            /// </summary>
+            Created = 1,
+
+            /// <summary>
+            /// Enum AwaitingPickup for value: awaiting_pickup
+            /// </summary>
+            AwaitingPickup = 2,
+
+            /// <summary>
+            /// Enum PickedUp for value: picked_up
+            /// </summary>
+            PickedUp = 3,
+
+            /// <summary>
+            /// Enum InTransit for value: in_transit
+            /// </summary>
+            InTransit = 4,
+
+            /// <summary>
+            /// Enum OutForDelivery for value: out_for_delivery
+            /// </summary>
+            OutForDelivery = 5,
+
+            /// <summary>
+            /// Enum ReadyForPickup for value: ready_for_pickup
+            /// </summary>
+            ReadyForPickup = 6,
+
+            /// <summary>
+            /// Enum Delivered for value: delivered
+            /// </summary>
+            Delivered = 7,
+
+            /// <summary>
+            /// Enum Returned for value: returned
+            /// </summary>
+            Returned = 8,
+
+            /// <summary>
+            /// Enum Exception for value: exception
+            /// </summary>
+            Exception = 9
+        }
+
+        /// <summary>
+        /// Returns a <see cref="TrackingStatusEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static TrackingStatusEnum TrackingStatusEnumFromString(string value)
+        {
+            if (value.Equals("created"))
+                return TrackingStatusEnum.Created;
+
+            if (value.Equals("awaiting_pickup"))
+                return TrackingStatusEnum.AwaitingPickup;
+
+            if (value.Equals("picked_up"))
+                return TrackingStatusEnum.PickedUp;
+
+            if (value.Equals("in_transit"))
+                return TrackingStatusEnum.InTransit;
+
+            if (value.Equals("out_for_delivery"))
+                return TrackingStatusEnum.OutForDelivery;
+
+            if (value.Equals("ready_for_pickup"))
+                return TrackingStatusEnum.ReadyForPickup;
+
+            if (value.Equals("delivered"))
+                return TrackingStatusEnum.Delivered;
+
+            if (value.Equals("returned"))
+                return TrackingStatusEnum.Returned;
+
+            if (value.Equals("exception"))
+                return TrackingStatusEnum.Exception;
+
+            throw new NotImplementedException($"Could not convert value to type TrackingStatusEnum: '{value}'");
+        }
+
+        /// <summary>
+        /// Returns a <see cref="TrackingStatusEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static TrackingStatusEnum? TrackingStatusEnumFromStringOrDefault(string value)
+        {
+            if (value.Equals("created"))
+                return TrackingStatusEnum.Created;
+
+            if (value.Equals("awaiting_pickup"))
+                return TrackingStatusEnum.AwaitingPickup;
+
+            if (value.Equals("picked_up"))
+                return TrackingStatusEnum.PickedUp;
+
+            if (value.Equals("in_transit"))
+                return TrackingStatusEnum.InTransit;
+
+            if (value.Equals("out_for_delivery"))
+                return TrackingStatusEnum.OutForDelivery;
+
+            if (value.Equals("ready_for_pickup"))
+                return TrackingStatusEnum.ReadyForPickup;
+
+            if (value.Equals("delivered"))
+                return TrackingStatusEnum.Delivered;
+
+            if (value.Equals("returned"))
+                return TrackingStatusEnum.Returned;
+
+            if (value.Equals("exception"))
+                return TrackingStatusEnum.Exception;
+
+            return null;
+        }
+
+        /// <summary>
+        /// Converts the <see cref="TrackingStatusEnum"/> to the json value
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static string TrackingStatusEnumToJsonValue(TrackingStatusEnum? value)
+        {
+            if (value == TrackingStatusEnum.Created)
+                return "created";
+
+            if (value == TrackingStatusEnum.AwaitingPickup)
+                return "awaiting_pickup";
+
+            if (value == TrackingStatusEnum.PickedUp)
+                return "picked_up";
+
+            if (value == TrackingStatusEnum.InTransit)
+                return "in_transit";
+
+            if (value == TrackingStatusEnum.OutForDelivery)
+                return "out_for_delivery";
+
+            if (value == TrackingStatusEnum.ReadyForPickup)
+                return "ready_for_pickup";
+
+            if (value == TrackingStatusEnum.Delivered)
+                return "delivered";
+
+            if (value == TrackingStatusEnum.Returned)
+                return "returned";
+
+            if (value == TrackingStatusEnum.Exception)
+                return "exception";
+
+            throw new NotImplementedException($"Value could not be handled: '{value}'");
+        }
+
+        /// <summary>
+        /// Used to track the state of TrackingStatus
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<TrackingStatusEnum?> TrackingStatusOption { get; private set; }
+
+        /// <summary>
+        /// The latest tracking status the carrier reported. Left out until the carrier reports one.
+        /// </summary>
+        /// <value>The latest tracking status the carrier reported. Left out until the carrier reports one.</value>
+        /* <example>in_transit</example> */
+        [JsonPropertyName("trackingStatus")]
+        public TrackingStatusEnum? TrackingStatus { get { return this.TrackingStatusOption.Value; } set { this.TrackingStatusOption = new Option<TrackingStatusEnum?>(value); } }
+
+        /// <summary>
         /// Unique shipment identifier.
         /// </summary>
         /// <value>Unique shipment identifier.</value>
@@ -353,6 +541,24 @@ namespace Zippendo.Model
         public ListShipments200ResponseDataInnerAddress? Address { get { return this.AddressOption.Value; } set { this.AddressOption = new Option<ListShipments200ResponseDataInnerAddress?>(value); } }
 
         /// <summary>
+        /// Gets or Sets Origin
+        /// </summary>
+        [JsonPropertyName("origin")]
+        public ListShipments200ResponseDataInnerOrigin? Origin { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Destination
+        /// </summary>
+        [JsonPropertyName("destination")]
+        public ListShipments200ResponseDataInnerDestination? Destination { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ShippingRule
+        /// </summary>
+        [JsonPropertyName("shippingRule")]
+        public ListShipments200ResponseDataInnerShippingRule? ShippingRule { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -367,8 +573,12 @@ namespace Zippendo.Model
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
+            sb.Append("  TrackingStatus: ").Append(TrackingStatus).Append("\n");
             sb.Append("  BrandId: ").Append(BrandId).Append("\n");
             sb.Append("  Address: ").Append(Address).Append("\n");
+            sb.Append("  Origin: ").Append(Origin).Append("\n");
+            sb.Append("  Destination: ").Append(Destination).Append("\n");
+            sb.Append("  ShippingRule: ").Append(ShippingRule).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -413,8 +623,12 @@ namespace Zippendo.Model
             Option<ListShipments200ResponseDataInner.StatusEnum?> status = default;
             Option<string?> createdAt = default;
             Option<string?> updatedAt = default;
+            Option<ListShipments200ResponseDataInner.TrackingStatusEnum?> trackingStatus = default;
             Option<string?> brandId = default;
             Option<ListShipments200ResponseDataInnerAddress?> address = default;
+            Option<ListShipments200ResponseDataInnerOrigin?> origin = default;
+            Option<ListShipments200ResponseDataInnerDestination?> destination = default;
+            Option<ListShipments200ResponseDataInnerShippingRule?> shippingRule = default;
 
             while (utf8JsonReader.Read())
             {
@@ -456,11 +670,25 @@ namespace Zippendo.Model
                         case "updatedAt":
                             updatedAt = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "trackingStatus":
+                            string? trackingStatusRawValue = utf8JsonReader.GetString();
+                            if (trackingStatusRawValue != null)
+                                trackingStatus = new Option<ListShipments200ResponseDataInner.TrackingStatusEnum?>(ListShipments200ResponseDataInner.TrackingStatusEnumFromStringOrDefault(trackingStatusRawValue));
+                            break;
                         case "brandId":
                             brandId = new Option<string?>(utf8JsonReader.GetString());
                             break;
                         case "address":
                             address = new Option<ListShipments200ResponseDataInnerAddress?>(JsonSerializer.Deserialize<ListShipments200ResponseDataInnerAddress>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "origin":
+                            origin = new Option<ListShipments200ResponseDataInnerOrigin?>(JsonSerializer.Deserialize<ListShipments200ResponseDataInnerOrigin>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "destination":
+                            destination = new Option<ListShipments200ResponseDataInnerDestination?>(JsonSerializer.Deserialize<ListShipments200ResponseDataInnerDestination>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "shippingRule":
+                            shippingRule = new Option<ListShipments200ResponseDataInnerShippingRule?>(JsonSerializer.Deserialize<ListShipments200ResponseDataInnerShippingRule>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         default:
                             break;
@@ -492,6 +720,15 @@ namespace Zippendo.Model
             if (!brandId.IsSet)
                 throw new ArgumentException("Property is required for class ListShipments200ResponseDataInner.", nameof(brandId));
 
+            if (!origin.IsSet)
+                throw new ArgumentException("Property is required for class ListShipments200ResponseDataInner.", nameof(origin));
+
+            if (!destination.IsSet)
+                throw new ArgumentException("Property is required for class ListShipments200ResponseDataInner.", nameof(destination));
+
+            if (!shippingRule.IsSet)
+                throw new ArgumentException("Property is required for class ListShipments200ResponseDataInner.", nameof(shippingRule));
+
             if (id.IsSet && id.Value == null)
                 throw new ArgumentNullException(nameof(id), "Property is not nullable for class ListShipments200ResponseDataInner.");
 
@@ -513,7 +750,10 @@ namespace Zippendo.Model
             if (updatedAt.IsSet && updatedAt.Value == null)
                 throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class ListShipments200ResponseDataInner.");
 
-            return new ListShipments200ResponseDataInner(id.Value!, reference.Value!, type.Value!.Value!, carrierSettings.Value!, status.Value!.Value!, createdAt.Value!, updatedAt.Value!, brandId.Value!, address);
+            if (trackingStatus.IsSet && trackingStatus.Value == null)
+                throw new ArgumentNullException(nameof(trackingStatus), "Property is not nullable for class ListShipments200ResponseDataInner.");
+
+            return new ListShipments200ResponseDataInner(id.Value!, reference.Value!, type.Value!.Value!, carrierSettings.Value!, status.Value!.Value!, createdAt.Value!, updatedAt.Value!, trackingStatus, brandId.Value!, address, origin.Value!, destination.Value!, shippingRule.Value!);
         }
 
         /// <summary>
@@ -569,6 +809,8 @@ namespace Zippendo.Model
 
             writer.WriteString("updatedAt", listShipments200ResponseDataInner.UpdatedAt);
 
+            var trackingStatusRawValue = ListShipments200ResponseDataInner.TrackingStatusEnumToJsonValue(listShipments200ResponseDataInner.TrackingStatusOption.Value!.Value);
+            writer.WriteString("trackingStatus", trackingStatusRawValue);
             if (listShipments200ResponseDataInner.BrandId != null)
                 writer.WriteString("brandId", listShipments200ResponseDataInner.BrandId);
             else
@@ -582,6 +824,27 @@ namespace Zippendo.Model
                 }
                 else
                     writer.WriteNull("address");
+            if (listShipments200ResponseDataInner.Origin != null)
+            {
+                writer.WritePropertyName("origin");
+                JsonSerializer.Serialize(writer, listShipments200ResponseDataInner.Origin, jsonSerializerOptions);
+            }
+            else
+                writer.WriteNull("origin");
+            if (listShipments200ResponseDataInner.Destination != null)
+            {
+                writer.WritePropertyName("destination");
+                JsonSerializer.Serialize(writer, listShipments200ResponseDataInner.Destination, jsonSerializerOptions);
+            }
+            else
+                writer.WriteNull("destination");
+            if (listShipments200ResponseDataInner.ShippingRule != null)
+            {
+                writer.WritePropertyName("shippingRule");
+                JsonSerializer.Serialize(writer, listShipments200ResponseDataInner.ShippingRule, jsonSerializerOptions);
+            }
+            else
+                writer.WriteNull("shippingRule");
         }
     }
 }

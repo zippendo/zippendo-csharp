@@ -101,6 +101,9 @@ namespace Zippendo.Client
             _jsonOptions.Converters.Add(new CreateShippingRuleRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateShippingRuleRequestAdditionalParametersValueJsonConverter());
             _jsonOptions.Converters.Add(new CreateShippingRuleRequestAdditionalParametersValueAnyOfJsonConverter());
+            _jsonOptions.Converters.Add(new CreateShippingRuleRequestAvailabilityInnerJsonConverter());
+            _jsonOptions.Converters.Add(new CreateShippingRuleRequestAvailabilityInnerOneOfJsonConverter());
+            _jsonOptions.Converters.Add(new CreateShippingRuleRequestAvailabilityInnerOneOf1JsonConverter());
             _jsonOptions.Converters.Add(new CreateShippingRuleRequestConditionsInnerJsonConverter());
             _jsonOptions.Converters.Add(new CreateShippingRuleRequestConditionsInnerOneOfJsonConverter());
             _jsonOptions.Converters.Add(new CreateShippingRuleRequestConditionsInnerOneOf1JsonConverter());
@@ -156,7 +159,9 @@ namespace Zippendo.Client
             _jsonOptions.Converters.Add(new ListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInnerJsonConverter());
             _jsonOptions.Converters.Add(new ListOrders200ResponseJsonConverter());
             _jsonOptions.Converters.Add(new ListOrders200ResponseDataInnerJsonConverter());
+            _jsonOptions.Converters.Add(new ListOrders200ResponseDataInnerDestinationJsonConverter());
             _jsonOptions.Converters.Add(new ListOrders200ResponseDataInnerOrderChannelJsonConverter());
+            _jsonOptions.Converters.Add(new ListOrders200ResponseDataInnerShippingRuleJsonConverter());
             _jsonOptions.Converters.Add(new ListOrgBrands200ResponseJsonConverter());
             _jsonOptions.Converters.Add(new ListOrgBrands200ResponseDataInnerJsonConverter());
             _jsonOptions.Converters.Add(new ListOrgWebhookDeliveries200ResponseJsonConverter());
@@ -167,10 +172,16 @@ namespace Zippendo.Client
             _jsonOptions.Converters.Add(new ListShipments200ResponseDataInnerJsonConverter());
             _jsonOptions.Converters.Add(new ListShipments200ResponseDataInnerAddressJsonConverter());
             _jsonOptions.Converters.Add(new ListShipments200ResponseDataInnerCarrierSettingsJsonConverter());
+            _jsonOptions.Converters.Add(new ListShipments200ResponseDataInnerDestinationJsonConverter());
+            _jsonOptions.Converters.Add(new ListShipments200ResponseDataInnerOriginJsonConverter());
+            _jsonOptions.Converters.Add(new ListShipments200ResponseDataInnerShippingRuleJsonConverter());
             _jsonOptions.Converters.Add(new ListShippingRules200ResponseJsonConverter());
             _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerJsonConverter());
             _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerAdditionalParametersValueJsonConverter());
             _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOfJsonConverter());
+            _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerAvailabilityInnerJsonConverter());
+            _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerAvailabilityInnerOneOfJsonConverter());
+            _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerAvailabilityInnerOneOf1JsonConverter());
             _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerCarrierJsonConverter());
             _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerConditionsInnerJsonConverter());
             _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerConditionsInnerOneOfJsonConverter());

@@ -126,7 +126,7 @@ namespace Zippendo.Api
         /// <param name="brandId">Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)</param>
         /// <param name="brandScope">How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)</param>
         /// <param name="carrierId">Filter by carrier. (optional)</param>
-        /// <param name="search">Search by rule name. (optional)</param>
+        /// <param name="search">Search by rule name or internal name. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListShippingRulesApiResponse"/>&gt;</returns>
         Task<IListShippingRulesApiResponse> ListShippingRulesAsync(string orgId, Option<int> page = default, Option<int> limit = default, Option<string> brandId = default, Option<string> brandScope = default, Option<string> carrierId = default, Option<string> search = default, System.Threading.CancellationToken cancellationToken = default);
@@ -143,7 +143,7 @@ namespace Zippendo.Api
         /// <param name="brandId">Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)</param>
         /// <param name="brandScope">How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)</param>
         /// <param name="carrierId">Filter by carrier. (optional)</param>
-        /// <param name="search">Search by rule name. (optional)</param>
+        /// <param name="search">Search by rule name or internal name. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListShippingRulesApiResponse"/>?&gt;</returns>
         Task<IListShippingRulesApiResponse?> ListShippingRulesOrDefaultAsync(string orgId, Option<int> page = default, Option<int> limit = default, Option<string> brandId = default, Option<string> brandScope = default, Option<string> carrierId = default, Option<string> search = default, System.Threading.CancellationToken cancellationToken = default);
@@ -1621,7 +1621,7 @@ namespace Zippendo.Api
         /// <param name="brandId">Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)</param>
         /// <param name="brandScope">How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)</param>
         /// <param name="carrierId">Filter by carrier. (optional)</param>
-        /// <param name="search">Search by rule name. (optional)</param>
+        /// <param name="search">Search by rule name or internal name. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListShippingRulesApiResponse"/>&gt;</returns>
         public async Task<IListShippingRulesApiResponse?> ListShippingRulesOrDefaultAsync(string orgId, Option<int> page = default, Option<int> limit = default, Option<string> brandId = default, Option<string> brandScope = default, Option<string> carrierId = default, Option<string> search = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1646,7 +1646,7 @@ namespace Zippendo.Api
         /// <param name="brandId">Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)</param>
         /// <param name="brandScope">How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)</param>
         /// <param name="carrierId">Filter by carrier. (optional)</param>
-        /// <param name="search">Search by rule name. (optional)</param>
+        /// <param name="search">Search by rule name or internal name. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListShippingRulesApiResponse"/>&gt;</returns>
         public async Task<IListShippingRulesApiResponse> ListShippingRulesAsync(string orgId, Option<int> page = default, Option<int> limit = default, Option<string> brandId = default, Option<string> brandScope = default, Option<string> carrierId = default, Option<string> search = default, System.Threading.CancellationToken cancellationToken = default)
