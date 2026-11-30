@@ -193,6 +193,14 @@ namespace Zippendo.Client
                 return CreateShippingRuleRequestConditionsInnerOneOf3.OperatorEnumToJsonValue(createShippingRuleRequestConditionsInnerOneOf3OperatorEnum);
             if (obj is CreateShippingRuleRequestConditionsInnerOneOf4.TypeEnum createShippingRuleRequestConditionsInnerOneOf4TypeEnum)
                 return CreateShippingRuleRequestConditionsInnerOneOf4.TypeEnumToJsonValue(createShippingRuleRequestConditionsInnerOneOf4TypeEnum);
+            if (obj is CreateShippingRuleRequestProductConditionsInnerOneOf.TypeEnum createShippingRuleRequestProductConditionsInnerOneOfTypeEnum)
+                return CreateShippingRuleRequestProductConditionsInnerOneOf.TypeEnumToJsonValue(createShippingRuleRequestProductConditionsInnerOneOfTypeEnum);
+            if (obj is CreateShippingRuleRequestProductConditionsInnerOneOf.MatchEnum createShippingRuleRequestProductConditionsInnerOneOfMatchEnum)
+                return CreateShippingRuleRequestProductConditionsInnerOneOf.MatchEnumToJsonValue(createShippingRuleRequestProductConditionsInnerOneOfMatchEnum);
+            if (obj is CreateShippingRuleRequestProductConditionsInnerOneOf1.TypeEnum createShippingRuleRequestProductConditionsInnerOneOf1TypeEnum)
+                return CreateShippingRuleRequestProductConditionsInnerOneOf1.TypeEnumToJsonValue(createShippingRuleRequestProductConditionsInnerOneOf1TypeEnum);
+            if (obj is CreateShippingRuleRequestProductConditionsInnerOneOf1.MatchEnum createShippingRuleRequestProductConditionsInnerOneOf1MatchEnum)
+                return CreateShippingRuleRequestProductConditionsInnerOneOf1.MatchEnumToJsonValue(createShippingRuleRequestProductConditionsInnerOneOf1MatchEnum);
             if (obj is GetBillingUsage200ResponseAddOnsInner.TypeEnum getBillingUsage200ResponseAddOnsInnerTypeEnum)
                 return GetBillingUsage200ResponseAddOnsInner.TypeEnumToJsonValue(getBillingUsage200ResponseAddOnsInnerTypeEnum);
             if (obj is GetOrder200Response.StatusEnum getOrder200ResponseStatusEnum)
@@ -271,6 +279,14 @@ namespace Zippendo.Client
                 return ListShippingRules200ResponseDataInnerConditionsInnerOneOf3.OperatorEnumToJsonValue(listShippingRules200ResponseDataInnerConditionsInnerOneOf3OperatorEnum);
             if (obj is ListShippingRules200ResponseDataInnerConditionsInnerOneOf4.TypeEnum listShippingRules200ResponseDataInnerConditionsInnerOneOf4TypeEnum)
                 return ListShippingRules200ResponseDataInnerConditionsInnerOneOf4.TypeEnumToJsonValue(listShippingRules200ResponseDataInnerConditionsInnerOneOf4TypeEnum);
+            if (obj is ListShippingRules200ResponseDataInnerProductConditionsInnerOneOf.TypeEnum listShippingRules200ResponseDataInnerProductConditionsInnerOneOfTypeEnum)
+                return ListShippingRules200ResponseDataInnerProductConditionsInnerOneOf.TypeEnumToJsonValue(listShippingRules200ResponseDataInnerProductConditionsInnerOneOfTypeEnum);
+            if (obj is ListShippingRules200ResponseDataInnerProductConditionsInnerOneOf.MatchEnum listShippingRules200ResponseDataInnerProductConditionsInnerOneOfMatchEnum)
+                return ListShippingRules200ResponseDataInnerProductConditionsInnerOneOf.MatchEnumToJsonValue(listShippingRules200ResponseDataInnerProductConditionsInnerOneOfMatchEnum);
+            if (obj is ListShippingRules200ResponseDataInnerProductConditionsInnerOneOf1.TypeEnum listShippingRules200ResponseDataInnerProductConditionsInnerOneOf1TypeEnum)
+                return ListShippingRules200ResponseDataInnerProductConditionsInnerOneOf1.TypeEnumToJsonValue(listShippingRules200ResponseDataInnerProductConditionsInnerOneOf1TypeEnum);
+            if (obj is ListShippingRules200ResponseDataInnerProductConditionsInnerOneOf1.MatchEnum listShippingRules200ResponseDataInnerProductConditionsInnerOneOf1MatchEnum)
+                return ListShippingRules200ResponseDataInnerProductConditionsInnerOneOf1.MatchEnumToJsonValue(listShippingRules200ResponseDataInnerProductConditionsInnerOneOf1MatchEnum);
             if (obj is SendShipment422Response.CodeEnum sendShipment422ResponseCodeEnum)
                 return SendShipment422Response.CodeEnumToJsonValue(sendShipment422ResponseCodeEnum);
             if (obj is TrackShipment200Response.CurrentStatusEnum trackShipment200ResponseCurrentStatusEnum)

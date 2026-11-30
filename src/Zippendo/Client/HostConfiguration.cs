@@ -110,6 +110,9 @@ namespace Zippendo.Client
             _jsonOptions.Converters.Add(new CreateShippingRuleRequestConditionsInnerOneOf2JsonConverter());
             _jsonOptions.Converters.Add(new CreateShippingRuleRequestConditionsInnerOneOf3JsonConverter());
             _jsonOptions.Converters.Add(new CreateShippingRuleRequestConditionsInnerOneOf4JsonConverter());
+            _jsonOptions.Converters.Add(new CreateShippingRuleRequestProductConditionsInnerJsonConverter());
+            _jsonOptions.Converters.Add(new CreateShippingRuleRequestProductConditionsInnerOneOfJsonConverter());
+            _jsonOptions.Converters.Add(new CreateShippingRuleRequestProductConditionsInnerOneOf1JsonConverter());
             _jsonOptions.Converters.Add(new CreateShippingRuleRequestTranslationsValueJsonConverter());
             _jsonOptions.Converters.Add(new DeleteOrgWebhook200ResponseJsonConverter());
             _jsonOptions.Converters.Add(new DeleteShippingRule200ResponseJsonConverter());
@@ -190,6 +193,9 @@ namespace Zippendo.Client
             _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerConditionsInnerOneOf3JsonConverter());
             _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerConditionsInnerOneOf4JsonConverter());
             _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerLabelPrinterJsonConverter());
+            _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerProductConditionsInnerJsonConverter());
+            _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerProductConditionsInnerOneOfJsonConverter());
+            _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerProductConditionsInnerOneOf1JsonConverter());
             _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerReturnShippingRuleJsonConverter());
             _jsonOptions.Converters.Add(new ListShippingRules200ResponseDataInnerTranslationsValueJsonConverter());
             _jsonOptions.Converters.Add(new RevokeApiToken200ResponseJsonConverter());

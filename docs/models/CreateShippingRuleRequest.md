@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Services** | **List&lt;string&gt;** | List of selected services | 
 **AddressId** | **string** | Sender address ID | 
 **ReceivingCountries** | **List&lt;string&gt;** | List of supported country codes | 
-**Conditions** | [**List&lt;CreateShippingRuleRequestConditionsInner&gt;**](CreateShippingRuleRequestConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate | 
+**Conditions** | [**List&lt;CreateShippingRuleRequestConditionsInner&gt;**](CreateShippingRuleRequestConditionsInner.md) | Price tiers; when no &#x60;productConditions&#x60; entry matches, the cheapest tier the cart meets prices the rate | 
 **InternalName** | **string** | Your own label for the rule in lists and pickers; blank clears it. Checkout shows &#x60;name&#x60;, never this. | [optional] 
 **Description** | **string** | Optional description | [optional] 
 **Translations** | [**Dictionary&lt;string, CreateShippingRuleRequestTranslationsValue&gt;**](CreateShippingRuleRequestTranslationsValue.md) | Checkout name and description per language; a blank field falls back to the rule&#39;s own text | [optional] 
@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **MinOrderValue** | **decimal** | Minimum required order value in currency units | [optional] 
 **MaxOrderValue** | **decimal** | Maximum allowed order value in currency units | [optional] 
 **Availability** | [**List&lt;CreateShippingRuleRequestAvailabilityInner&gt;**](CreateShippingRuleRequestAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. | [optional] 
+**ProductConditions** | [**List&lt;CreateShippingRuleRequestProductConditionsInner&gt;**](CreateShippingRuleRequestProductConditionsInner.md) | Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the &#x60;conditions&#x60; tiers; the rate is offered when a tier in either list matches. | [optional] 
 **GenerateProformaInvoice** | **bool** | Generate proforma invoice for shipments | [optional] [default to false]
 **GenerateCommercialInvoice** | **bool** | Generate commercial invoice for international shipments | [optional] [default to false]
 **GeneratePackingList** | **bool** | Generate a packing slip with parcel and item details | [optional] [default to false]
