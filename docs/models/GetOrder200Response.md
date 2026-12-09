@@ -21,10 +21,13 @@ Name | Type | Description | Notes
 **SubtotalAmount** | **decimal** | Order subtotal before shipping and tax. | [optional] 
 **TotalAmount** | **decimal** | Order grand total. | [optional] 
 **Currency** | **string** | ISO 4217 currency code. | [optional] 
+**Type** | **string** | Whether the order is a sale or a return of one. | [optional] 
 **ShippingRuleId** | **string** | ID of the applied shipping rule. | [optional] 
 **Notes** | **string** | Free-form internal notes. | [optional] 
 **ExternalData** | **Dictionary&lt;string, Object&gt;** | Raw platform-specific payload for reference. | [optional] 
 **ShippingRule** | [**GetOrder200ResponseShippingRule**](GetOrder200ResponseShippingRule.md) |  | [optional] 
+**ReturnInfo** | [**GetOrder200ResponseReturnInfo**](GetOrder200ResponseReturnInfo.md) |  | [optional] 
+**ReturnOrders** | [**List&lt;GetOrder200ResponseReturnOrdersInner&gt;**](GetOrder200ResponseReturnOrdersInner.md) | Return orders made from this sale. | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)
 

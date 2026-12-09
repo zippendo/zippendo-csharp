@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **SubtotalAmount** | **decimal** | Order subtotal before shipping and tax. | [optional] 
 **TotalAmount** | **decimal** | Order grand total. | [optional] 
 **Currency** | **string** | ISO 4217 currency code. | [optional] 
+**Type** | **string** | Whether the order is a sale or a return of one. | [optional] 
 **ShippingRuleId** | **string** | ID of the applied shipping rule. | [optional] 
 **Notes** | **string** | Free-form internal notes. | [optional] 
 **ExternalData** | **Dictionary&lt;string, Object&gt;** | Raw platform-specific payload for reference. | [optional] 

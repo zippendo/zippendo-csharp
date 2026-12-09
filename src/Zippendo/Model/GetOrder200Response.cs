@@ -50,12 +50,15 @@ namespace Zippendo.Model
         /// <param name="subtotalAmount">Order subtotal before shipping and tax.</param>
         /// <param name="totalAmount">Order grand total.</param>
         /// <param name="currency">ISO 4217 currency code.</param>
+        /// <param name="type">Whether the order is a sale or a return of one.</param>
         /// <param name="shippingRuleId">ID of the applied shipping rule.</param>
         /// <param name="notes">Free-form internal notes.</param>
         /// <param name="externalData">Raw platform-specific payload for reference.</param>
         /// <param name="shippingRule">shippingRule</param>
+        /// <param name="returnInfo">returnInfo</param>
+        /// <param name="returnOrders">Return orders made from this sale.</param>
         [JsonConstructor]
-        public GetOrder200Response(string id, string orderNumber, List<GetOrder200ResponseOrderLinesInner> orderLines, StatusEnum status, string orderChannelId, string orgId, string createdAt, string updatedAt, ListOrders200ResponseDataInnerOrderChannel orderChannel, List<GetOrder200ResponseShipmentsInner> shipments, Option<string?> externalId = default, Option<string?> customerName = default, Option<string?> customerEmail = default, Option<CreateOrder201ResponseShippingAddress?> shippingAddress = default, Option<decimal?> subtotalAmount = default, Option<decimal?> totalAmount = default, Option<string?> currency = default, Option<string?> shippingRuleId = default, Option<string?> notes = default, Option<Dictionary<string, Object>?> externalData = default, Option<GetOrder200ResponseShippingRule?> shippingRule = default)
+        public GetOrder200Response(string id, string orderNumber, List<GetOrder200ResponseOrderLinesInner> orderLines, StatusEnum status, string orderChannelId, string orgId, string createdAt, string updatedAt, ListOrders200ResponseDataInnerOrderChannel orderChannel, List<GetOrder200ResponseShipmentsInner> shipments, Option<string?> externalId = default, Option<string?> customerName = default, Option<string?> customerEmail = default, Option<CreateOrder201ResponseShippingAddress?> shippingAddress = default, Option<decimal?> subtotalAmount = default, Option<decimal?> totalAmount = default, Option<string?> currency = default, Option<TypeEnum?> type = default, Option<string?> shippingRuleId = default, Option<string?> notes = default, Option<Dictionary<string, Object>?> externalData = default, Option<GetOrder200ResponseShippingRule?> shippingRule = default, Option<GetOrder200ResponseReturnInfo?> returnInfo = default, Option<List<GetOrder200ResponseReturnOrdersInner>?> returnOrders = default)
         {
             Id = id;
             OrderNumber = orderNumber;
@@ -74,10 +77,13 @@ namespace Zippendo.Model
             SubtotalAmountOption = subtotalAmount;
             TotalAmountOption = totalAmount;
             CurrencyOption = currency;
+            TypeOption = type;
             ShippingRuleIdOption = shippingRuleId;
             NotesOption = notes;
             ExternalDataOption = externalData;
             ShippingRuleOption = shippingRule;
+            ReturnInfoOption = returnInfo;
+            ReturnOrdersOption = returnOrders;
             OnCreated();
         }
 
@@ -213,6 +219,88 @@ namespace Zippendo.Model
         /* <example>processing</example> */
         [JsonPropertyName("status")]
         public StatusEnum Status { get; set; }
+
+        /// <summary>
+        /// Whether the order is a sale or a return of one.
+        /// </summary>
+        /// <value>Whether the order is a sale or a return of one.</value>
+        public enum TypeEnum
+        {
+            /// <summary>
+            /// Enum Sale for value: sale
+            /// </summary>
+            Sale = 1,
+
+            /// <summary>
+            /// Enum Return for value: return
+            /// </summary>
+            Return = 2
+        }
+
+        /// <summary>
+        /// Returns a <see cref="TypeEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static TypeEnum TypeEnumFromString(string value)
+        {
+            if (value.Equals("sale"))
+                return TypeEnum.Sale;
+
+            if (value.Equals("return"))
+                return TypeEnum.Return;
+
+            throw new NotImplementedException($"Could not convert value to type TypeEnum: '{value}'");
+        }
+
+        /// <summary>
+        /// Returns a <see cref="TypeEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static TypeEnum? TypeEnumFromStringOrDefault(string value)
+        {
+            if (value.Equals("sale"))
+                return TypeEnum.Sale;
+
+            if (value.Equals("return"))
+                return TypeEnum.Return;
+
+            return null;
+        }
+
+        /// <summary>
+        /// Converts the <see cref="TypeEnum"/> to the json value
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static string TypeEnumToJsonValue(TypeEnum? value)
+        {
+            if (value == TypeEnum.Sale)
+                return "sale";
+
+            if (value == TypeEnum.Return)
+                return "return";
+
+            throw new NotImplementedException($"Value could not be handled: '{value}'");
+        }
+
+        /// <summary>
+        /// Used to track the state of Type
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<TypeEnum?> TypeOption { get; private set; }
+
+        /// <summary>
+        /// Whether the order is a sale or a return of one.
+        /// </summary>
+        /// <value>Whether the order is a sale or a return of one.</value>
+        /* <example>sale</example> */
+        [JsonPropertyName("type")]
+        public TypeEnum? Type { get { return this.TypeOption.Value; } set { this.TypeOption = new Option<TypeEnum?>(value); } }
 
         /// <summary>
         /// Unique order ID.
@@ -442,6 +530,33 @@ namespace Zippendo.Model
         public GetOrder200ResponseShippingRule? ShippingRule { get { return this.ShippingRuleOption.Value; } set { this.ShippingRuleOption = new Option<GetOrder200ResponseShippingRule?>(value); } }
 
         /// <summary>
+        /// Used to track the state of ReturnInfo
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<GetOrder200ResponseReturnInfo?> ReturnInfoOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets ReturnInfo
+        /// </summary>
+        [JsonPropertyName("returnInfo")]
+        public GetOrder200ResponseReturnInfo? ReturnInfo { get { return this.ReturnInfoOption.Value; } set { this.ReturnInfoOption = new Option<GetOrder200ResponseReturnInfo?>(value); } }
+
+        /// <summary>
+        /// Used to track the state of ReturnOrders
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<GetOrder200ResponseReturnOrdersInner>?> ReturnOrdersOption { get; private set; }
+
+        /// <summary>
+        /// Return orders made from this sale.
+        /// </summary>
+        /// <value>Return orders made from this sale.</value>
+        [JsonPropertyName("returnOrders")]
+        public List<GetOrder200ResponseReturnOrdersInner>? ReturnOrders { get { return this.ReturnOrdersOption.Value; } set { this.ReturnOrdersOption = new Option<List<GetOrder200ResponseReturnOrdersInner>?>(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -466,10 +581,13 @@ namespace Zippendo.Model
             sb.Append("  SubtotalAmount: ").Append(SubtotalAmount).Append("\n");
             sb.Append("  TotalAmount: ").Append(TotalAmount).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
+            sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  ShippingRuleId: ").Append(ShippingRuleId).Append("\n");
             sb.Append("  Notes: ").Append(Notes).Append("\n");
             sb.Append("  ExternalData: ").Append(ExternalData).Append("\n");
             sb.Append("  ShippingRule: ").Append(ShippingRule).Append("\n");
+            sb.Append("  ReturnInfo: ").Append(ReturnInfo).Append("\n");
+            sb.Append("  ReturnOrders: ").Append(ReturnOrders).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -524,10 +642,13 @@ namespace Zippendo.Model
             Option<decimal?> subtotalAmount = default;
             Option<decimal?> totalAmount = default;
             Option<string?> currency = default;
+            Option<GetOrder200Response.TypeEnum?> type = default;
             Option<string?> shippingRuleId = default;
             Option<string?> notes = default;
             Option<Dictionary<string, Object>?> externalData = default;
             Option<GetOrder200ResponseShippingRule?> shippingRule = default;
+            Option<GetOrder200ResponseReturnInfo?> returnInfo = default;
+            Option<List<GetOrder200ResponseReturnOrdersInner>?> returnOrders = default;
 
             while (utf8JsonReader.Read())
             {
@@ -597,6 +718,11 @@ namespace Zippendo.Model
                         case "currency":
                             currency = new Option<string?>(utf8JsonReader.GetString());
                             break;
+                        case "type":
+                            string? typeRawValue = utf8JsonReader.GetString();
+                            if (typeRawValue != null)
+                                type = new Option<GetOrder200Response.TypeEnum?>(GetOrder200Response.TypeEnumFromStringOrDefault(typeRawValue));
+                            break;
                         case "shippingRuleId":
                             shippingRuleId = new Option<string?>(utf8JsonReader.GetString());
                             break;
@@ -608,6 +734,12 @@ namespace Zippendo.Model
                             break;
                         case "shippingRule":
                             shippingRule = new Option<GetOrder200ResponseShippingRule?>(JsonSerializer.Deserialize<GetOrder200ResponseShippingRule>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "returnInfo":
+                            returnInfo = new Option<GetOrder200ResponseReturnInfo?>(JsonSerializer.Deserialize<GetOrder200ResponseReturnInfo>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "returnOrders":
+                            returnOrders = new Option<List<GetOrder200ResponseReturnOrdersInner>?>(JsonSerializer.Deserialize<List<GetOrder200ResponseReturnOrdersInner>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         default:
                             break;
@@ -675,7 +807,13 @@ namespace Zippendo.Model
             if (shipments.IsSet && shipments.Value == null)
                 throw new ArgumentNullException(nameof(shipments), "Property is not nullable for class GetOrder200Response.");
 
-            return new GetOrder200Response(id.Value!, orderNumber.Value!, orderLines.Value!, status.Value!.Value!, orderChannelId.Value!, orgId.Value!, createdAt.Value!, updatedAt.Value!, orderChannel.Value!, shipments.Value!, externalId, customerName, customerEmail, shippingAddress, subtotalAmount, totalAmount, currency, shippingRuleId, notes, externalData, shippingRule);
+            if (type.IsSet && type.Value == null)
+                throw new ArgumentNullException(nameof(type), "Property is not nullable for class GetOrder200Response.");
+
+            if (returnOrders.IsSet && returnOrders.Value == null)
+                throw new ArgumentNullException(nameof(returnOrders), "Property is not nullable for class GetOrder200Response.");
+
+            return new GetOrder200Response(id.Value!, orderNumber.Value!, orderLines.Value!, status.Value!.Value!, orderChannelId.Value!, orgId.Value!, createdAt.Value!, updatedAt.Value!, orderChannel.Value!, shipments.Value!, externalId, customerName, customerEmail, shippingAddress, subtotalAmount, totalAmount, currency, type, shippingRuleId, notes, externalData, shippingRule, returnInfo, returnOrders);
         }
 
         /// <summary>
@@ -728,6 +866,9 @@ namespace Zippendo.Model
 
             if (getOrder200Response.Shipments == null)
                 throw new ArgumentNullException(nameof(getOrder200Response.Shipments), "Property is required for class GetOrder200Response.");
+
+            if (getOrder200Response.ReturnOrdersOption.IsSet && getOrder200Response.ReturnOrders == null)
+                throw new ArgumentNullException(nameof(getOrder200Response.ReturnOrders), "Property is required for class GetOrder200Response.");
 
             writer.WriteString("id", getOrder200Response.Id);
 
@@ -793,6 +934,8 @@ namespace Zippendo.Model
                 else
                     writer.WriteNull("currency");
 
+            var typeRawValue = GetOrder200Response.TypeEnumToJsonValue(getOrder200Response.TypeOption.Value!.Value);
+            writer.WriteString("type", typeRawValue);
             if (getOrder200Response.ShippingRuleIdOption.IsSet)
                 if (getOrder200Response.ShippingRuleIdOption.Value != null)
                     writer.WriteString("shippingRuleId", getOrder200Response.ShippingRuleId);
@@ -821,6 +964,19 @@ namespace Zippendo.Model
                 }
                 else
                     writer.WriteNull("shippingRule");
+            if (getOrder200Response.ReturnInfoOption.IsSet)
+                if (getOrder200Response.ReturnInfoOption.Value != null)
+                {
+                    writer.WritePropertyName("returnInfo");
+                    JsonSerializer.Serialize(writer, getOrder200Response.ReturnInfo, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("returnInfo");
+            if (getOrder200Response.ReturnOrdersOption.IsSet)
+            {
+                writer.WritePropertyName("returnOrders");
+                JsonSerializer.Serialize(writer, getOrder200Response.ReturnOrders, jsonSerializerOptions);
+            }
         }
     }
 }

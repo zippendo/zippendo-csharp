@@ -126,12 +126,13 @@ namespace Zippendo.Api
         /// <param name="brandId">Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)</param>
         /// <param name="brandScope">How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)</param>
         /// <param name="status">Order fulfillment status derived from its shipments. (optional)</param>
+        /// <param name="type">List sales or returns; sales when omitted. (optional)</param>
         /// <param name="orderChannelId">Filter by order channel ID. (optional)</param>
         /// <param name="search">Search by order number or customer name/email. (optional)</param>
         /// <param name="filter">Advanced filter as a JSON-encoded definition: a &#x60;conjunction&#x60; (&#x60;and&#x60;/&#x60;or&#x60;) over &#x60;conditions&#x60;, each &#x60;{ id, field, operator, value }&#x60; or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 &#x60;FILTER_INVALID&#x60;. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListOrdersApiResponse"/>&gt;</returns>
-        Task<IListOrdersApiResponse> ListOrdersAsync(string orgId, Option<int> page = default, Option<int> limit = default, Option<string> brandId = default, Option<string> brandScope = default, Option<string> status = default, Option<string> orderChannelId = default, Option<string> search = default, Option<string> filter = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IListOrdersApiResponse> ListOrdersAsync(string orgId, Option<int> page = default, Option<int> limit = default, Option<string> brandId = default, Option<string> brandScope = default, Option<string> status = default, Option<string> type = default, Option<string> orderChannelId = default, Option<string> search = default, Option<string> filter = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List orders
@@ -145,12 +146,13 @@ namespace Zippendo.Api
         /// <param name="brandId">Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)</param>
         /// <param name="brandScope">How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)</param>
         /// <param name="status">Order fulfillment status derived from its shipments. (optional)</param>
+        /// <param name="type">List sales or returns; sales when omitted. (optional)</param>
         /// <param name="orderChannelId">Filter by order channel ID. (optional)</param>
         /// <param name="search">Search by order number or customer name/email. (optional)</param>
         /// <param name="filter">Advanced filter as a JSON-encoded definition: a &#x60;conjunction&#x60; (&#x60;and&#x60;/&#x60;or&#x60;) over &#x60;conditions&#x60;, each &#x60;{ id, field, operator, value }&#x60; or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 &#x60;FILTER_INVALID&#x60;. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListOrdersApiResponse"/>?&gt;</returns>
-        Task<IListOrdersApiResponse?> ListOrdersOrDefaultAsync(string orgId, Option<int> page = default, Option<int> limit = default, Option<string> brandId = default, Option<string> brandScope = default, Option<string> status = default, Option<string> orderChannelId = default, Option<string> search = default, Option<string> filter = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IListOrdersApiResponse?> ListOrdersOrDefaultAsync(string orgId, Option<int> page = default, Option<int> limit = default, Option<string> brandId = default, Option<string> brandScope = default, Option<string> status = default, Option<string> type = default, Option<string> orderChannelId = default, Option<string> search = default, Option<string> filter = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update order
@@ -1611,7 +1613,7 @@ namespace Zippendo.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatListOrders(ref string orgId, ref Option<int> page, ref Option<int> limit, ref Option<string> brandId, ref Option<string> brandScope, ref Option<string> status, ref Option<string> orderChannelId, ref Option<string> search, ref Option<string> filter);
+        partial void FormatListOrders(ref string orgId, ref Option<int> page, ref Option<int> limit, ref Option<string> brandId, ref Option<string> brandScope, ref Option<string> status, ref Option<string> type, ref Option<string> orderChannelId, ref Option<string> search, ref Option<string> filter);
 
         /// <summary>
         /// Validates the request parameters
@@ -1620,11 +1622,12 @@ namespace Zippendo.Api
         /// <param name="brandId"></param>
         /// <param name="brandScope"></param>
         /// <param name="status"></param>
+        /// <param name="type"></param>
         /// <param name="orderChannelId"></param>
         /// <param name="search"></param>
         /// <param name="filter"></param>
         /// <returns></returns>
-        private void ValidateListOrders(string orgId, Option<string> brandId, Option<string> brandScope, Option<string> status, Option<string> orderChannelId, Option<string> search, Option<string> filter)
+        private void ValidateListOrders(string orgId, Option<string> brandId, Option<string> brandScope, Option<string> status, Option<string> type, Option<string> orderChannelId, Option<string> search, Option<string> filter)
         {
             if (orgId == null)
                 throw new ArgumentNullException(nameof(orgId));
@@ -1637,6 +1640,9 @@ namespace Zippendo.Api
 
             if (status.IsSet && status.Value == null)
                 throw new ArgumentNullException(nameof(status));
+
+            if (type.IsSet && type.Value == null)
+                throw new ArgumentNullException(nameof(type));
 
             if (orderChannelId.IsSet && orderChannelId.Value == null)
                 throw new ArgumentNullException(nameof(orderChannelId));
@@ -1658,13 +1664,14 @@ namespace Zippendo.Api
         /// <param name="brandId"></param>
         /// <param name="brandScope"></param>
         /// <param name="status"></param>
+        /// <param name="type"></param>
         /// <param name="orderChannelId"></param>
         /// <param name="search"></param>
         /// <param name="filter"></param>
-        private void AfterListOrdersDefaultImplementation(IListOrdersApiResponse apiResponseLocalVar, string orgId, Option<int> page, Option<int> limit, Option<string> brandId, Option<string> brandScope, Option<string> status, Option<string> orderChannelId, Option<string> search, Option<string> filter)
+        private void AfterListOrdersDefaultImplementation(IListOrdersApiResponse apiResponseLocalVar, string orgId, Option<int> page, Option<int> limit, Option<string> brandId, Option<string> brandScope, Option<string> status, Option<string> type, Option<string> orderChannelId, Option<string> search, Option<string> filter)
         {
             bool suppressDefaultLog = false;
-            AfterListOrders(ref suppressDefaultLog, apiResponseLocalVar, orgId, page, limit, brandId, brandScope, status, orderChannelId, search, filter);
+            AfterListOrders(ref suppressDefaultLog, apiResponseLocalVar, orgId, page, limit, brandId, brandScope, status, type, orderChannelId, search, filter);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -1680,10 +1687,11 @@ namespace Zippendo.Api
         /// <param name="brandId"></param>
         /// <param name="brandScope"></param>
         /// <param name="status"></param>
+        /// <param name="type"></param>
         /// <param name="orderChannelId"></param>
         /// <param name="search"></param>
         /// <param name="filter"></param>
-        partial void AfterListOrders(ref bool suppressDefaultLog, IListOrdersApiResponse apiResponseLocalVar, string orgId, Option<int> page, Option<int> limit, Option<string> brandId, Option<string> brandScope, Option<string> status, Option<string> orderChannelId, Option<string> search, Option<string> filter);
+        partial void AfterListOrders(ref bool suppressDefaultLog, IListOrdersApiResponse apiResponseLocalVar, string orgId, Option<int> page, Option<int> limit, Option<string> brandId, Option<string> brandScope, Option<string> status, Option<string> type, Option<string> orderChannelId, Option<string> search, Option<string> filter);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -1697,13 +1705,14 @@ namespace Zippendo.Api
         /// <param name="brandId"></param>
         /// <param name="brandScope"></param>
         /// <param name="status"></param>
+        /// <param name="type"></param>
         /// <param name="orderChannelId"></param>
         /// <param name="search"></param>
         /// <param name="filter"></param>
-        private void OnErrorListOrdersDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string orgId, Option<int> page, Option<int> limit, Option<string> brandId, Option<string> brandScope, Option<string> status, Option<string> orderChannelId, Option<string> search, Option<string> filter)
+        private void OnErrorListOrdersDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string orgId, Option<int> page, Option<int> limit, Option<string> brandId, Option<string> brandScope, Option<string> status, Option<string> type, Option<string> orderChannelId, Option<string> search, Option<string> filter)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorListOrders(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, orgId, page, limit, brandId, brandScope, status, orderChannelId, search, filter);
+            OnErrorListOrders(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, orgId, page, limit, brandId, brandScope, status, type, orderChannelId, search, filter);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -1721,10 +1730,11 @@ namespace Zippendo.Api
         /// <param name="brandId"></param>
         /// <param name="brandScope"></param>
         /// <param name="status"></param>
+        /// <param name="type"></param>
         /// <param name="orderChannelId"></param>
         /// <param name="search"></param>
         /// <param name="filter"></param>
-        partial void OnErrorListOrders(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string orgId, Option<int> page, Option<int> limit, Option<string> brandId, Option<string> brandScope, Option<string> status, Option<string> orderChannelId, Option<string> search, Option<string> filter);
+        partial void OnErrorListOrders(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string orgId, Option<int> page, Option<int> limit, Option<string> brandId, Option<string> brandScope, Option<string> status, Option<string> type, Option<string> orderChannelId, Option<string> search, Option<string> filter);
 
         /// <summary>
         /// List orders Returns a paginated list of orders for an organization, filterable by status, channel, search term and an advanced filter definition.
@@ -1735,16 +1745,17 @@ namespace Zippendo.Api
         /// <param name="brandId">Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)</param>
         /// <param name="brandScope">How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)</param>
         /// <param name="status">Order fulfillment status derived from its shipments. (optional)</param>
+        /// <param name="type">List sales or returns; sales when omitted. (optional)</param>
         /// <param name="orderChannelId">Filter by order channel ID. (optional)</param>
         /// <param name="search">Search by order number or customer name/email. (optional)</param>
         /// <param name="filter">Advanced filter as a JSON-encoded definition: a &#x60;conjunction&#x60; (&#x60;and&#x60;/&#x60;or&#x60;) over &#x60;conditions&#x60;, each &#x60;{ id, field, operator, value }&#x60; or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 &#x60;FILTER_INVALID&#x60;. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListOrdersApiResponse"/>&gt;</returns>
-        public async Task<IListOrdersApiResponse?> ListOrdersOrDefaultAsync(string orgId, Option<int> page = default, Option<int> limit = default, Option<string> brandId = default, Option<string> brandScope = default, Option<string> status = default, Option<string> orderChannelId = default, Option<string> search = default, Option<string> filter = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IListOrdersApiResponse?> ListOrdersOrDefaultAsync(string orgId, Option<int> page = default, Option<int> limit = default, Option<string> brandId = default, Option<string> brandScope = default, Option<string> status = default, Option<string> type = default, Option<string> orderChannelId = default, Option<string> search = default, Option<string> filter = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await ListOrdersAsync(orgId, page, limit, brandId, brandScope, status, orderChannelId, search, filter, cancellationToken).ConfigureAwait(false);
+                return await ListOrdersAsync(orgId, page, limit, brandId, brandScope, status, type, orderChannelId, search, filter, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -1762,20 +1773,21 @@ namespace Zippendo.Api
         /// <param name="brandId">Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)</param>
         /// <param name="brandScope">How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)</param>
         /// <param name="status">Order fulfillment status derived from its shipments. (optional)</param>
+        /// <param name="type">List sales or returns; sales when omitted. (optional)</param>
         /// <param name="orderChannelId">Filter by order channel ID. (optional)</param>
         /// <param name="search">Search by order number or customer name/email. (optional)</param>
         /// <param name="filter">Advanced filter as a JSON-encoded definition: a &#x60;conjunction&#x60; (&#x60;and&#x60;/&#x60;or&#x60;) over &#x60;conditions&#x60;, each &#x60;{ id, field, operator, value }&#x60; or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 &#x60;FILTER_INVALID&#x60;. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListOrdersApiResponse"/>&gt;</returns>
-        public async Task<IListOrdersApiResponse> ListOrdersAsync(string orgId, Option<int> page = default, Option<int> limit = default, Option<string> brandId = default, Option<string> brandScope = default, Option<string> status = default, Option<string> orderChannelId = default, Option<string> search = default, Option<string> filter = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IListOrdersApiResponse> ListOrdersAsync(string orgId, Option<int> page = default, Option<int> limit = default, Option<string> brandId = default, Option<string> brandScope = default, Option<string> status = default, Option<string> type = default, Option<string> orderChannelId = default, Option<string> search = default, Option<string> filter = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateListOrders(orgId, brandId, brandScope, status, orderChannelId, search, filter);
+                ValidateListOrders(orgId, brandId, brandScope, status, type, orderChannelId, search, filter);
 
-                FormatListOrders(ref orgId, ref page, ref limit, ref brandId, ref brandScope, ref status, ref orderChannelId, ref search, ref filter);
+                FormatListOrders(ref orgId, ref page, ref limit, ref brandId, ref brandScope, ref status, ref type, ref orderChannelId, ref search, ref filter);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -1803,6 +1815,9 @@ namespace Zippendo.Api
 
                     if (status.IsSet)
                         parseQueryStringLocalVar["status"] = ClientUtils.ParameterToString(status.Value);
+
+                    if (type.IsSet)
+                        parseQueryStringLocalVar["type"] = ClientUtils.ParameterToString(type.Value);
 
                     if (orderChannelId.IsSet)
                         parseQueryStringLocalVar["orderChannelId"] = ClientUtils.ParameterToString(orderChannelId.Value);
@@ -1849,7 +1864,7 @@ namespace Zippendo.Api
                             }
                         }
 
-                        AfterListOrdersDefaultImplementation(apiResponseLocalVar, orgId, page, limit, brandId, brandScope, status, orderChannelId, search, filter);
+                        AfterListOrdersDefaultImplementation(apiResponseLocalVar, orgId, page, limit, brandId, brandScope, status, type, orderChannelId, search, filter);
 
                         Events.ExecuteOnListOrders(apiResponseLocalVar);
 
@@ -1863,7 +1878,7 @@ namespace Zippendo.Api
             }
             catch(Exception e)
             {
-                OnErrorListOrdersDefaultImplementation(e, "/orgs/{orgId}/orders", uriBuilderLocalVar.Path, orgId, page, limit, brandId, brandScope, status, orderChannelId, search, filter);
+                OnErrorListOrdersDefaultImplementation(e, "/orgs/{orgId}/orders", uriBuilderLocalVar.Path, orgId, page, limit, brandId, brandScope, status, type, orderChannelId, search, filter);
                 Events.ExecuteOnErrorListOrders(e);
                 throw;
             }

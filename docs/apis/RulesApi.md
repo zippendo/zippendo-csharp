@@ -56,7 +56,7 @@ Creates a new shipping rule with conditions and carrier product for the organiza
 
 Delete shipping rule
 
-Deletes a shipping rule belonging to the organization.
+Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
 
 
 ### Parameters
@@ -86,6 +86,7 @@ Deletes a shipping rule belonging to the organization.
 | **200** | Default Response |  -  |
 | **403** | Default Response |  -  |
 | **404** | Default Response |  -  |
+| **409** | Default Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

@@ -67,7 +67,7 @@ namespace Zippendo.Api
         /// Disconnect carrier
         /// </summary>
         /// <remarks>
-        /// Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected.
+        /// Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected, nor one a return method books with while a return made with that method waits for approval or for its return shipment.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId">Organization ID</param>
@@ -80,7 +80,7 @@ namespace Zippendo.Api
         /// Disconnect carrier
         /// </summary>
         /// <remarks>
-        /// Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected.
+        /// Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected, nor one a return method books with while a return made with that method waits for approval or for its return shipment.
         /// </remarks>
         /// <param name="orgId">Organization ID</param>
         /// <param name="carrierId">Carrier ID</param>
@@ -1103,7 +1103,7 @@ namespace Zippendo.Api
         partial void OnErrorDisconnectCarrier(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string orgId, string carrierId);
 
         /// <summary>
-        /// Disconnect carrier Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected.
+        /// Disconnect carrier Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected, nor one a return method books with while a return made with that method waits for approval or for its return shipment.
         /// </summary>
         /// <param name="orgId">Organization ID</param>
         /// <param name="carrierId">Carrier ID</param>
@@ -1122,7 +1122,7 @@ namespace Zippendo.Api
         }
 
         /// <summary>
-        /// Disconnect carrier Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected.
+        /// Disconnect carrier Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected, nor one a return method books with while a return made with that method waits for approval or for its return shipment.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId">Organization ID</param>

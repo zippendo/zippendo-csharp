@@ -939,164 +939,299 @@ namespace Zippendo.Model
             SAVEDVIEWLIMITREACHED = 177,
 
             /// <summary>
+            /// Enum RETURNPORTALNOTFOUND for value: RETURN_PORTAL_NOT_FOUND
+            /// </summary>
+            RETURNPORTALNOTFOUND = 178,
+
+            /// <summary>
+            /// Enum RETURNPORTALEXISTS for value: RETURN_PORTAL_EXISTS
+            /// </summary>
+            RETURNPORTALEXISTS = 179,
+
+            /// <summary>
+            /// Enum RETURNPORTALSLUGTAKEN for value: RETURN_PORTAL_SLUG_TAKEN
+            /// </summary>
+            RETURNPORTALSLUGTAKEN = 180,
+
+            /// <summary>
+            /// Enum RETURNPORTALINUSE for value: RETURN_PORTAL_IN_USE
+            /// </summary>
+            RETURNPORTALINUSE = 181,
+
+            /// <summary>
+            /// Enum RETURNPORTALDOMAININVALID for value: RETURN_PORTAL_DOMAIN_INVALID
+            /// </summary>
+            RETURNPORTALDOMAININVALID = 182,
+
+            /// <summary>
+            /// Enum RETURNPORTALDOMAINTAKEN for value: RETURN_PORTAL_DOMAIN_TAKEN
+            /// </summary>
+            RETURNPORTALDOMAINTAKEN = 183,
+
+            /// <summary>
+            /// Enum RETURNPORTALDOMAINSUNAVAILABLE for value: RETURN_PORTAL_DOMAINS_UNAVAILABLE
+            /// </summary>
+            RETURNPORTALDOMAINSUNAVAILABLE = 184,
+
+            /// <summary>
+            /// Enum RETURNPORTALDOMAINPROVIDERERROR for value: RETURN_PORTAL_DOMAIN_PROVIDER_ERROR
+            /// </summary>
+            RETURNPORTALDOMAINPROVIDERERROR = 185,
+
+            /// <summary>
+            /// Enum RETURNREASONNOTFOUND for value: RETURN_REASON_NOT_FOUND
+            /// </summary>
+            RETURNREASONNOTFOUND = 186,
+
+            /// <summary>
+            /// Enum RETURNMETHODNOTFOUND for value: RETURN_METHOD_NOT_FOUND
+            /// </summary>
+            RETURNMETHODNOTFOUND = 187,
+
+            /// <summary>
+            /// Enum RETURNMETHODUNAVAILABLE for value: RETURN_METHOD_UNAVAILABLE
+            /// </summary>
+            RETURNMETHODUNAVAILABLE = 188,
+
+            /// <summary>
+            /// Enum RETURNMETHODINUSE for value: RETURN_METHOD_IN_USE
+            /// </summary>
+            RETURNMETHODINUSE = 189,
+
+            /// <summary>
+            /// Enum RETURNORDERNOTFOUND for value: RETURN_ORDER_NOT_FOUND
+            /// </summary>
+            RETURNORDERNOTFOUND = 190,
+
+            /// <summary>
+            /// Enum RETURNWINDOWEXPIRED for value: RETURN_WINDOW_EXPIRED
+            /// </summary>
+            RETURNWINDOWEXPIRED = 191,
+
+            /// <summary>
+            /// Enum RETURNNOTELIGIBLE for value: RETURN_NOT_ELIGIBLE
+            /// </summary>
+            RETURNNOTELIGIBLE = 192,
+
+            /// <summary>
+            /// Enum RETURNLOOKUPFAILED for value: RETURN_LOOKUP_FAILED
+            /// </summary>
+            RETURNLOOKUPFAILED = 193,
+
+            /// <summary>
+            /// Enum RETURNORDERNOTSHIPPED for value: RETURN_ORDER_NOT_SHIPPED
+            /// </summary>
+            RETURNORDERNOTSHIPPED = 194,
+
+            /// <summary>
+            /// Enum RETURNORDERFULLYRETURNED for value: RETURN_ORDER_FULLY_RETURNED
+            /// </summary>
+            RETURNORDERFULLYRETURNED = 195,
+
+            /// <summary>
+            /// Enum RETURNSESSIONEXPIRED for value: RETURN_SESSION_EXPIRED
+            /// </summary>
+            RETURNSESSIONEXPIRED = 196,
+
+            /// <summary>
+            /// Enum RETURNDETAILSREQUIRED for value: RETURN_DETAILS_REQUIRED
+            /// </summary>
+            RETURNDETAILSREQUIRED = 197,
+
+            /// <summary>
+            /// Enum RETURNPHOTOLIMITREACHED for value: RETURN_PHOTO_LIMIT_REACHED
+            /// </summary>
+            RETURNPHOTOLIMITREACHED = 198,
+
+            /// <summary>
+            /// Enum RETURNNOTPENDING for value: RETURN_NOT_PENDING
+            /// </summary>
+            RETURNNOTPENDING = 199,
+
+            /// <summary>
+            /// Enum RETURNAPPROVALNOTATTEMPTED for value: RETURN_APPROVAL_NOT_ATTEMPTED
+            /// </summary>
+            RETURNAPPROVALNOTATTEMPTED = 200,
+
+            /// <summary>
+            /// Enum RETURNNOTRECEIVABLE for value: RETURN_NOT_RECEIVABLE
+            /// </summary>
+            RETURNNOTRECEIVABLE = 201,
+
+            /// <summary>
+            /// Enum RETURNNOTREFUNDABLE for value: RETURN_NOT_REFUNDABLE
+            /// </summary>
+            RETURNNOTREFUNDABLE = 202,
+
+            /// <summary>
+            /// Enum RETURNREFUNDFAILED for value: RETURN_REFUND_FAILED
+            /// </summary>
+            RETURNREFUNDFAILED = 203,
+
+            /// <summary>
+            /// Enum RETURNREFUNDINPROGRESS for value: RETURN_REFUND_IN_PROGRESS
+            /// </summary>
+            RETURNREFUNDINPROGRESS = 204,
+
+            /// <summary>
             /// Enum ADMINFORBIDDEN for value: ADMIN_FORBIDDEN
             /// </summary>
-            ADMINFORBIDDEN = 178,
+            ADMINFORBIDDEN = 205,
 
             /// <summary>
             /// Enum JOBHANDLERNOTREGISTERED for value: JOB_HANDLER_NOT_REGISTERED
             /// </summary>
-            JOBHANDLERNOTREGISTERED = 179,
+            JOBHANDLERNOTREGISTERED = 206,
 
             /// <summary>
             /// Enum JOBQUEUENOTCONFIGURED for value: JOB_QUEUE_NOT_CONFIGURED
             /// </summary>
-            JOBQUEUENOTCONFIGURED = 180,
+            JOBQUEUENOTCONFIGURED = 207,
 
             /// <summary>
             /// Enum JOBENQUEUEFAILED for value: JOB_ENQUEUE_FAILED
             /// </summary>
-            JOBENQUEUEFAILED = 181,
+            JOBENQUEUEFAILED = 208,
 
             /// <summary>
             /// Enum JOBPAYLOADINVALID for value: JOB_PAYLOAD_INVALID
             /// </summary>
-            JOBPAYLOADINVALID = 182,
+            JOBPAYLOADINVALID = 209,
 
             /// <summary>
             /// Enum EMAILSENDFAILED for value: EMAIL_SEND_FAILED
             /// </summary>
-            EMAILSENDFAILED = 183,
+            EMAILSENDFAILED = 210,
 
             /// <summary>
             /// Enum INTEGRATIONDELIVERYFAILED for value: INTEGRATION_DELIVERY_FAILED
             /// </summary>
-            INTEGRATIONDELIVERYFAILED = 184,
+            INTEGRATIONDELIVERYFAILED = 211,
 
             /// <summary>
             /// Enum WEBHOOKDELIVERYFAILED for value: WEBHOOK_DELIVERY_FAILED
             /// </summary>
-            WEBHOOKDELIVERYFAILED = 185,
+            WEBHOOKDELIVERYFAILED = 212,
 
             /// <summary>
             /// Enum DOCUMENTGENERATIONFAILED for value: DOCUMENT_GENERATION_FAILED
             /// </summary>
-            DOCUMENTGENERATIONFAILED = 186,
+            DOCUMENTGENERATIONFAILED = 213,
 
             /// <summary>
             /// Enum AIUNAVAILABLE for value: AI_UNAVAILABLE
             /// </summary>
-            AIUNAVAILABLE = 187,
+            AIUNAVAILABLE = 214,
 
             /// <summary>
             /// Enum MIGRATIONPROVIDERUNKNOWN for value: MIGRATION_PROVIDER_UNKNOWN
             /// </summary>
-            MIGRATIONPROVIDERUNKNOWN = 188,
+            MIGRATIONPROVIDERUNKNOWN = 215,
 
             /// <summary>
             /// Enum MIGRATIONSOURCETOKENINVALID for value: MIGRATION_SOURCE_TOKEN_INVALID
             /// </summary>
-            MIGRATIONSOURCETOKENINVALID = 189,
+            MIGRATIONSOURCETOKENINVALID = 216,
 
             /// <summary>
             /// Enum MIGRATIONSOURCEUNREACHABLE for value: MIGRATION_SOURCE_UNREACHABLE
             /// </summary>
-            MIGRATIONSOURCEUNREACHABLE = 190,
+            MIGRATIONSOURCEUNREACHABLE = 217,
 
             /// <summary>
             /// Enum MIGRATIONNOTFOUND for value: MIGRATION_NOT_FOUND
             /// </summary>
-            MIGRATIONNOTFOUND = 191,
+            MIGRATIONNOTFOUND = 218,
 
             /// <summary>
             /// Enum MIGRATIONINPROGRESS for value: MIGRATION_IN_PROGRESS
             /// </summary>
-            MIGRATIONINPROGRESS = 192,
+            MIGRATIONINPROGRESS = 219,
 
             /// <summary>
             /// Enum WMSCONNECTIONNOTFOUND for value: WMS_CONNECTION_NOT_FOUND
             /// </summary>
-            WMSCONNECTIONNOTFOUND = 193,
+            WMSCONNECTIONNOTFOUND = 220,
 
             /// <summary>
             /// Enum WMSCONNECTIONCONFIGINVALID for value: WMS_CONNECTION_CONFIG_INVALID
             /// </summary>
-            WMSCONNECTIONCONFIGINVALID = 194,
+            WMSCONNECTIONCONFIGINVALID = 221,
 
             /// <summary>
             /// Enum WMSCONNECTIONDISABLED for value: WMS_CONNECTION_DISABLED
             /// </summary>
-            WMSCONNECTIONDISABLED = 195,
+            WMSCONNECTIONDISABLED = 222,
 
             /// <summary>
             /// Enum WMSACCOUNTMISMATCH for value: WMS_ACCOUNT_MISMATCH
             /// </summary>
-            WMSACCOUNTMISMATCH = 196,
+            WMSACCOUNTMISMATCH = 223,
 
             /// <summary>
             /// Enum WMSHOSTIDUNMAPPED for value: WMS_HOST_ID_UNMAPPED
             /// </summary>
-            WMSHOSTIDUNMAPPED = 197,
+            WMSHOSTIDUNMAPPED = 224,
 
             /// <summary>
             /// Enum WMSSERVICEPOINTREQUIRED for value: WMS_SERVICE_POINT_REQUIRED
             /// </summary>
-            WMSSERVICEPOINTREQUIRED = 198,
+            WMSSERVICEPOINTREQUIRED = 225,
 
             /// <summary>
             /// Enum WMSDANGEROUSGOODSUNSUPPORTED for value: WMS_DANGEROUS_GOODS_UNSUPPORTED
             /// </summary>
-            WMSDANGEROUSGOODSUNSUPPORTED = 199,
+            WMSDANGEROUSGOODSUNSUPPORTED = 226,
 
             /// <summary>
             /// Enum WMSLABELINPROGRESS for value: WMS_LABEL_IN_PROGRESS
             /// </summary>
-            WMSLABELINPROGRESS = 200,
+            WMSLABELINPROGRESS = 227,
 
             /// <summary>
             /// Enum WMSLABELALREADYBOOKED for value: WMS_LABEL_ALREADY_BOOKED
             /// </summary>
-            WMSLABELALREADYBOOKED = 201,
+            WMSLABELALREADYBOOKED = 228,
 
             /// <summary>
             /// Enum WMSPROVIDERCREDENTIALSINVALID for value: WMS_PROVIDER_CREDENTIALS_INVALID
             /// </summary>
-            WMSPROVIDERCREDENTIALSINVALID = 202,
+            WMSPROVIDERCREDENTIALSINVALID = 229,
 
             /// <summary>
             /// Enum WMSPROVIDERREQUESTFAILED for value: WMS_PROVIDER_REQUEST_FAILED
             /// </summary>
-            WMSPROVIDERREQUESTFAILED = 203,
+            WMSPROVIDERREQUESTFAILED = 230,
 
             /// <summary>
             /// Enum WMSLABELCOUNTMISMATCH for value: WMS_LABEL_COUNT_MISMATCH
             /// </summary>
-            WMSLABELCOUNTMISMATCH = 204,
+            WMSLABELCOUNTMISMATCH = 231,
 
             /// <summary>
             /// Enum DATAEXPORTNOTFOUND for value: DATA_EXPORT_NOT_FOUND
             /// </summary>
-            DATAEXPORTNOTFOUND = 205,
+            DATAEXPORTNOTFOUND = 232,
 
             /// <summary>
             /// Enum DATAEXPORTINPROGRESS for value: DATA_EXPORT_IN_PROGRESS
             /// </summary>
-            DATAEXPORTINPROGRESS = 206,
+            DATAEXPORTINPROGRESS = 233,
 
             /// <summary>
             /// Enum DATAEXPORTNOTREADY for value: DATA_EXPORT_NOT_READY
             /// </summary>
-            DATAEXPORTNOTREADY = 207,
+            DATAEXPORTNOTREADY = 234,
 
             /// <summary>
             /// Enum DATAEXPORTEXPIRED for value: DATA_EXPORT_EXPIRED
             /// </summary>
-            DATAEXPORTEXPIRED = 208,
+            DATAEXPORTEXPIRED = 235,
 
             /// <summary>
             /// Enum DATAEXPORTFAILED for value: DATA_EXPORT_FAILED
             /// </summary>
-            DATAEXPORTFAILED = 209
+            DATAEXPORTFAILED = 236
         }
 
         /// <summary>
@@ -1637,6 +1772,87 @@ namespace Zippendo.Model
 
             if (value.Equals("SAVED_VIEW_LIMIT_REACHED"))
                 return CodeEnum.SAVEDVIEWLIMITREACHED;
+
+            if (value.Equals("RETURN_PORTAL_NOT_FOUND"))
+                return CodeEnum.RETURNPORTALNOTFOUND;
+
+            if (value.Equals("RETURN_PORTAL_EXISTS"))
+                return CodeEnum.RETURNPORTALEXISTS;
+
+            if (value.Equals("RETURN_PORTAL_SLUG_TAKEN"))
+                return CodeEnum.RETURNPORTALSLUGTAKEN;
+
+            if (value.Equals("RETURN_PORTAL_IN_USE"))
+                return CodeEnum.RETURNPORTALINUSE;
+
+            if (value.Equals("RETURN_PORTAL_DOMAIN_INVALID"))
+                return CodeEnum.RETURNPORTALDOMAININVALID;
+
+            if (value.Equals("RETURN_PORTAL_DOMAIN_TAKEN"))
+                return CodeEnum.RETURNPORTALDOMAINTAKEN;
+
+            if (value.Equals("RETURN_PORTAL_DOMAINS_UNAVAILABLE"))
+                return CodeEnum.RETURNPORTALDOMAINSUNAVAILABLE;
+
+            if (value.Equals("RETURN_PORTAL_DOMAIN_PROVIDER_ERROR"))
+                return CodeEnum.RETURNPORTALDOMAINPROVIDERERROR;
+
+            if (value.Equals("RETURN_REASON_NOT_FOUND"))
+                return CodeEnum.RETURNREASONNOTFOUND;
+
+            if (value.Equals("RETURN_METHOD_NOT_FOUND"))
+                return CodeEnum.RETURNMETHODNOTFOUND;
+
+            if (value.Equals("RETURN_METHOD_UNAVAILABLE"))
+                return CodeEnum.RETURNMETHODUNAVAILABLE;
+
+            if (value.Equals("RETURN_METHOD_IN_USE"))
+                return CodeEnum.RETURNMETHODINUSE;
+
+            if (value.Equals("RETURN_ORDER_NOT_FOUND"))
+                return CodeEnum.RETURNORDERNOTFOUND;
+
+            if (value.Equals("RETURN_WINDOW_EXPIRED"))
+                return CodeEnum.RETURNWINDOWEXPIRED;
+
+            if (value.Equals("RETURN_NOT_ELIGIBLE"))
+                return CodeEnum.RETURNNOTELIGIBLE;
+
+            if (value.Equals("RETURN_LOOKUP_FAILED"))
+                return CodeEnum.RETURNLOOKUPFAILED;
+
+            if (value.Equals("RETURN_ORDER_NOT_SHIPPED"))
+                return CodeEnum.RETURNORDERNOTSHIPPED;
+
+            if (value.Equals("RETURN_ORDER_FULLY_RETURNED"))
+                return CodeEnum.RETURNORDERFULLYRETURNED;
+
+            if (value.Equals("RETURN_SESSION_EXPIRED"))
+                return CodeEnum.RETURNSESSIONEXPIRED;
+
+            if (value.Equals("RETURN_DETAILS_REQUIRED"))
+                return CodeEnum.RETURNDETAILSREQUIRED;
+
+            if (value.Equals("RETURN_PHOTO_LIMIT_REACHED"))
+                return CodeEnum.RETURNPHOTOLIMITREACHED;
+
+            if (value.Equals("RETURN_NOT_PENDING"))
+                return CodeEnum.RETURNNOTPENDING;
+
+            if (value.Equals("RETURN_APPROVAL_NOT_ATTEMPTED"))
+                return CodeEnum.RETURNAPPROVALNOTATTEMPTED;
+
+            if (value.Equals("RETURN_NOT_RECEIVABLE"))
+                return CodeEnum.RETURNNOTRECEIVABLE;
+
+            if (value.Equals("RETURN_NOT_REFUNDABLE"))
+                return CodeEnum.RETURNNOTREFUNDABLE;
+
+            if (value.Equals("RETURN_REFUND_FAILED"))
+                return CodeEnum.RETURNREFUNDFAILED;
+
+            if (value.Equals("RETURN_REFUND_IN_PROGRESS"))
+                return CodeEnum.RETURNREFUNDINPROGRESS;
 
             if (value.Equals("ADMIN_FORBIDDEN"))
                 return CodeEnum.ADMINFORBIDDEN;
@@ -2275,6 +2491,87 @@ namespace Zippendo.Model
             if (value.Equals("SAVED_VIEW_LIMIT_REACHED"))
                 return CodeEnum.SAVEDVIEWLIMITREACHED;
 
+            if (value.Equals("RETURN_PORTAL_NOT_FOUND"))
+                return CodeEnum.RETURNPORTALNOTFOUND;
+
+            if (value.Equals("RETURN_PORTAL_EXISTS"))
+                return CodeEnum.RETURNPORTALEXISTS;
+
+            if (value.Equals("RETURN_PORTAL_SLUG_TAKEN"))
+                return CodeEnum.RETURNPORTALSLUGTAKEN;
+
+            if (value.Equals("RETURN_PORTAL_IN_USE"))
+                return CodeEnum.RETURNPORTALINUSE;
+
+            if (value.Equals("RETURN_PORTAL_DOMAIN_INVALID"))
+                return CodeEnum.RETURNPORTALDOMAININVALID;
+
+            if (value.Equals("RETURN_PORTAL_DOMAIN_TAKEN"))
+                return CodeEnum.RETURNPORTALDOMAINTAKEN;
+
+            if (value.Equals("RETURN_PORTAL_DOMAINS_UNAVAILABLE"))
+                return CodeEnum.RETURNPORTALDOMAINSUNAVAILABLE;
+
+            if (value.Equals("RETURN_PORTAL_DOMAIN_PROVIDER_ERROR"))
+                return CodeEnum.RETURNPORTALDOMAINPROVIDERERROR;
+
+            if (value.Equals("RETURN_REASON_NOT_FOUND"))
+                return CodeEnum.RETURNREASONNOTFOUND;
+
+            if (value.Equals("RETURN_METHOD_NOT_FOUND"))
+                return CodeEnum.RETURNMETHODNOTFOUND;
+
+            if (value.Equals("RETURN_METHOD_UNAVAILABLE"))
+                return CodeEnum.RETURNMETHODUNAVAILABLE;
+
+            if (value.Equals("RETURN_METHOD_IN_USE"))
+                return CodeEnum.RETURNMETHODINUSE;
+
+            if (value.Equals("RETURN_ORDER_NOT_FOUND"))
+                return CodeEnum.RETURNORDERNOTFOUND;
+
+            if (value.Equals("RETURN_WINDOW_EXPIRED"))
+                return CodeEnum.RETURNWINDOWEXPIRED;
+
+            if (value.Equals("RETURN_NOT_ELIGIBLE"))
+                return CodeEnum.RETURNNOTELIGIBLE;
+
+            if (value.Equals("RETURN_LOOKUP_FAILED"))
+                return CodeEnum.RETURNLOOKUPFAILED;
+
+            if (value.Equals("RETURN_ORDER_NOT_SHIPPED"))
+                return CodeEnum.RETURNORDERNOTSHIPPED;
+
+            if (value.Equals("RETURN_ORDER_FULLY_RETURNED"))
+                return CodeEnum.RETURNORDERFULLYRETURNED;
+
+            if (value.Equals("RETURN_SESSION_EXPIRED"))
+                return CodeEnum.RETURNSESSIONEXPIRED;
+
+            if (value.Equals("RETURN_DETAILS_REQUIRED"))
+                return CodeEnum.RETURNDETAILSREQUIRED;
+
+            if (value.Equals("RETURN_PHOTO_LIMIT_REACHED"))
+                return CodeEnum.RETURNPHOTOLIMITREACHED;
+
+            if (value.Equals("RETURN_NOT_PENDING"))
+                return CodeEnum.RETURNNOTPENDING;
+
+            if (value.Equals("RETURN_APPROVAL_NOT_ATTEMPTED"))
+                return CodeEnum.RETURNAPPROVALNOTATTEMPTED;
+
+            if (value.Equals("RETURN_NOT_RECEIVABLE"))
+                return CodeEnum.RETURNNOTRECEIVABLE;
+
+            if (value.Equals("RETURN_NOT_REFUNDABLE"))
+                return CodeEnum.RETURNNOTREFUNDABLE;
+
+            if (value.Equals("RETURN_REFUND_FAILED"))
+                return CodeEnum.RETURNREFUNDFAILED;
+
+            if (value.Equals("RETURN_REFUND_IN_PROGRESS"))
+                return CodeEnum.RETURNREFUNDINPROGRESS;
+
             if (value.Equals("ADMIN_FORBIDDEN"))
                 return CodeEnum.ADMINFORBIDDEN;
 
@@ -2912,6 +3209,87 @@ namespace Zippendo.Model
 
             if (value == CodeEnum.SAVEDVIEWLIMITREACHED)
                 return "SAVED_VIEW_LIMIT_REACHED";
+
+            if (value == CodeEnum.RETURNPORTALNOTFOUND)
+                return "RETURN_PORTAL_NOT_FOUND";
+
+            if (value == CodeEnum.RETURNPORTALEXISTS)
+                return "RETURN_PORTAL_EXISTS";
+
+            if (value == CodeEnum.RETURNPORTALSLUGTAKEN)
+                return "RETURN_PORTAL_SLUG_TAKEN";
+
+            if (value == CodeEnum.RETURNPORTALINUSE)
+                return "RETURN_PORTAL_IN_USE";
+
+            if (value == CodeEnum.RETURNPORTALDOMAININVALID)
+                return "RETURN_PORTAL_DOMAIN_INVALID";
+
+            if (value == CodeEnum.RETURNPORTALDOMAINTAKEN)
+                return "RETURN_PORTAL_DOMAIN_TAKEN";
+
+            if (value == CodeEnum.RETURNPORTALDOMAINSUNAVAILABLE)
+                return "RETURN_PORTAL_DOMAINS_UNAVAILABLE";
+
+            if (value == CodeEnum.RETURNPORTALDOMAINPROVIDERERROR)
+                return "RETURN_PORTAL_DOMAIN_PROVIDER_ERROR";
+
+            if (value == CodeEnum.RETURNREASONNOTFOUND)
+                return "RETURN_REASON_NOT_FOUND";
+
+            if (value == CodeEnum.RETURNMETHODNOTFOUND)
+                return "RETURN_METHOD_NOT_FOUND";
+
+            if (value == CodeEnum.RETURNMETHODUNAVAILABLE)
+                return "RETURN_METHOD_UNAVAILABLE";
+
+            if (value == CodeEnum.RETURNMETHODINUSE)
+                return "RETURN_METHOD_IN_USE";
+
+            if (value == CodeEnum.RETURNORDERNOTFOUND)
+                return "RETURN_ORDER_NOT_FOUND";
+
+            if (value == CodeEnum.RETURNWINDOWEXPIRED)
+                return "RETURN_WINDOW_EXPIRED";
+
+            if (value == CodeEnum.RETURNNOTELIGIBLE)
+                return "RETURN_NOT_ELIGIBLE";
+
+            if (value == CodeEnum.RETURNLOOKUPFAILED)
+                return "RETURN_LOOKUP_FAILED";
+
+            if (value == CodeEnum.RETURNORDERNOTSHIPPED)
+                return "RETURN_ORDER_NOT_SHIPPED";
+
+            if (value == CodeEnum.RETURNORDERFULLYRETURNED)
+                return "RETURN_ORDER_FULLY_RETURNED";
+
+            if (value == CodeEnum.RETURNSESSIONEXPIRED)
+                return "RETURN_SESSION_EXPIRED";
+
+            if (value == CodeEnum.RETURNDETAILSREQUIRED)
+                return "RETURN_DETAILS_REQUIRED";
+
+            if (value == CodeEnum.RETURNPHOTOLIMITREACHED)
+                return "RETURN_PHOTO_LIMIT_REACHED";
+
+            if (value == CodeEnum.RETURNNOTPENDING)
+                return "RETURN_NOT_PENDING";
+
+            if (value == CodeEnum.RETURNAPPROVALNOTATTEMPTED)
+                return "RETURN_APPROVAL_NOT_ATTEMPTED";
+
+            if (value == CodeEnum.RETURNNOTRECEIVABLE)
+                return "RETURN_NOT_RECEIVABLE";
+
+            if (value == CodeEnum.RETURNNOTREFUNDABLE)
+                return "RETURN_NOT_REFUNDABLE";
+
+            if (value == CodeEnum.RETURNREFUNDFAILED)
+                return "RETURN_REFUND_FAILED";
+
+            if (value == CodeEnum.RETURNREFUNDINPROGRESS)
+                return "RETURN_REFUND_IN_PROGRESS";
 
             if (value == CodeEnum.ADMINFORBIDDEN)
                 return "ADMIN_FORBIDDEN";

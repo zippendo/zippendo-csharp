@@ -132,7 +132,7 @@ Returns a single order with its channel, shipping rule, shipments, and documents
 
 <a id="listorders"></a>
 # **ListOrders**
-> ListOrders200Response ListOrders (string orgId, int page = null, int limit = null, string brandId = null, string brandScope = null, string status = null, string orderChannelId = null, string search = null, string filter = null)
+> ListOrders200Response ListOrders (string orgId, int page = null, int limit = null, string brandId = null, string brandScope = null, string status = null, string type = null, string orderChannelId = null, string search = null, string filter = null)
 
 List orders
 
@@ -149,6 +149,7 @@ Returns a paginated list of orders for an organization, filterable by status, ch
 | **brandId** | **string** | Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. | [optional]  |
 | **brandScope** | **string** | How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. | [optional]  |
 | **status** | **string** | Order fulfillment status derived from its shipments. | [optional]  |
+| **type** | **string** | List sales or returns; sales when omitted. | [optional]  |
 | **orderChannelId** | **string** | Filter by order channel ID. | [optional]  |
 | **search** | **string** | Search by order number or customer name/email. | [optional]  |
 | **filter** | **string** | Advanced filter as a JSON-encoded definition: a &#x60;conjunction&#x60; (&#x60;and&#x60;/&#x60;or&#x60;) over &#x60;conditions&#x60;, each &#x60;{ id, field, operator, value }&#x60; or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 &#x60;FILTER_INVALID&#x60;. | [optional]  |

@@ -121,6 +121,8 @@ namespace Zippendo.Client
                 return CreateApiTokenRequest.ScopesEnumToJsonValue(createApiTokenRequestScopesEnum);
             if (obj is CreateOrder201Response.StatusEnum createOrder201ResponseStatusEnum)
                 return CreateOrder201Response.StatusEnumToJsonValue(createOrder201ResponseStatusEnum);
+            if (obj is CreateOrder201Response.TypeEnum createOrder201ResponseTypeEnum)
+                return CreateOrder201Response.TypeEnumToJsonValue(createOrder201ResponseTypeEnum);
             if (obj is CreateOrder201ResponseOrderLinesInner.WeightUnitEnum createOrder201ResponseOrderLinesInnerWeightUnitEnum)
                 return CreateOrder201ResponseOrderLinesInner.WeightUnitEnumToJsonValue(createOrder201ResponseOrderLinesInnerWeightUnitEnum);
             if (obj is CreateOrderChannelRequest.TypeEnum createOrderChannelRequestTypeEnum)
@@ -205,8 +207,18 @@ namespace Zippendo.Client
                 return GetBillingUsage200ResponseAddOnsInner.TypeEnumToJsonValue(getBillingUsage200ResponseAddOnsInnerTypeEnum);
             if (obj is GetOrder200Response.StatusEnum getOrder200ResponseStatusEnum)
                 return GetOrder200Response.StatusEnumToJsonValue(getOrder200ResponseStatusEnum);
+            if (obj is GetOrder200Response.TypeEnum getOrder200ResponseTypeEnum)
+                return GetOrder200Response.TypeEnumToJsonValue(getOrder200ResponseTypeEnum);
             if (obj is GetOrder200ResponseOrderLinesInner.WeightUnitEnum getOrder200ResponseOrderLinesInnerWeightUnitEnum)
                 return GetOrder200ResponseOrderLinesInner.WeightUnitEnumToJsonValue(getOrder200ResponseOrderLinesInnerWeightUnitEnum);
+            if (obj is GetOrder200ResponseReturnInfo.ApprovalStatusEnum getOrder200ResponseReturnInfoApprovalStatusEnum)
+                return GetOrder200ResponseReturnInfo.ApprovalStatusEnumToJsonValue(getOrder200ResponseReturnInfoApprovalStatusEnum);
+            if (obj is GetOrder200ResponseReturnInfo.RefundStatusEnum getOrder200ResponseReturnInfoRefundStatusEnum)
+                return GetOrder200ResponseReturnInfo.RefundStatusEnumToJsonValue(getOrder200ResponseReturnInfoRefundStatusEnum);
+            if (obj is GetOrder200ResponseReturnInfoLinesInner.ConditionEnum getOrder200ResponseReturnInfoLinesInnerConditionEnum)
+                return GetOrder200ResponseReturnInfoLinesInner.ConditionEnumToJsonValue(getOrder200ResponseReturnInfoLinesInnerConditionEnum);
+            if (obj is GetOrder200ResponseReturnOrdersInner.StageEnum getOrder200ResponseReturnOrdersInnerStageEnum)
+                return GetOrder200ResponseReturnOrdersInner.StageEnumToJsonValue(getOrder200ResponseReturnOrdersInnerStageEnum);
             if (obj is GetOrder200ResponseShipmentsInner.StatusEnum getOrder200ResponseShipmentsInnerStatusEnum)
                 return GetOrder200ResponseShipmentsInner.StatusEnumToJsonValue(getOrder200ResponseShipmentsInnerStatusEnum);
             if (obj is GetOrder200ResponseShipmentsInner.TypeEnum getOrder200ResponseShipmentsInnerTypeEnum)
@@ -237,6 +249,8 @@ namespace Zippendo.Client
                 return ListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInner.ServicePointSelectionEnumToJsonValue(listOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInnerServicePointSelectionEnum);
             if (obj is ListOrders200ResponseDataInner.StatusEnum listOrders200ResponseDataInnerStatusEnum)
                 return ListOrders200ResponseDataInner.StatusEnumToJsonValue(listOrders200ResponseDataInnerStatusEnum);
+            if (obj is ListOrders200ResponseDataInner.TypeEnum listOrders200ResponseDataInnerTypeEnum)
+                return ListOrders200ResponseDataInner.TypeEnumToJsonValue(listOrders200ResponseDataInnerTypeEnum);
             if (obj is ListOrders200ResponseDataInner.TrackingStatusEnum listOrders200ResponseDataInnerTrackingStatusEnum)
                 return ListOrders200ResponseDataInner.TrackingStatusEnumToJsonValue(listOrders200ResponseDataInnerTrackingStatusEnum);
             if (obj is ListOrders200ResponseDataInnerOrderChannel.TypeEnum listOrders200ResponseDataInnerOrderChannelTypeEnum)

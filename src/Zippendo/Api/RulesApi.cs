@@ -67,7 +67,7 @@ namespace Zippendo.Api
         /// Delete shipping rule
         /// </summary>
         /// <remarks>
-        /// Deletes a shipping rule belonging to the organization.
+        /// Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId">Organization ID</param>
@@ -80,7 +80,7 @@ namespace Zippendo.Api
         /// Delete shipping rule
         /// </summary>
         /// <remarks>
-        /// Deletes a shipping rule belonging to the organization.
+        /// Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
         /// </remarks>
         /// <param name="orgId">Organization ID</param>
         /// <param name="ruleId">Shipping Rule ID</param>
@@ -209,7 +209,7 @@ namespace Zippendo.Api
     /// <summary>
     /// The <see cref="IDeleteShippingRuleApiResponse"/>
     /// </summary>
-    public interface IDeleteShippingRuleApiResponse : Zippendo.Client.IApiResponse, IOk<Zippendo.Model.DeleteShippingRule200Response?>, IForbidden<Zippendo.Model.ListApiTokens401Response?>, INotFound<Zippendo.Model.ListApiTokens401Response?>
+    public interface IDeleteShippingRuleApiResponse : Zippendo.Client.IApiResponse, IOk<Zippendo.Model.DeleteShippingRule200Response?>, IForbidden<Zippendo.Model.ListApiTokens401Response?>, INotFound<Zippendo.Model.ListApiTokens401Response?>, IConflict<Zippendo.Model.ListApiTokens401Response?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -228,6 +228,12 @@ namespace Zippendo.Api
         /// </summary>
         /// <returns></returns>
         bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
     }
 
     /// <summary>
@@ -905,7 +911,7 @@ namespace Zippendo.Api
         partial void OnErrorDeleteShippingRule(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string orgId, string ruleId);
 
         /// <summary>
-        /// Delete shipping rule Deletes a shipping rule belonging to the organization.
+        /// Delete shipping rule Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
         /// </summary>
         /// <param name="orgId">Organization ID</param>
         /// <param name="ruleId">Shipping Rule ID</param>
@@ -924,7 +930,7 @@ namespace Zippendo.Api
         }
 
         /// <summary>
-        /// Delete shipping rule Deletes a shipping rule belonging to the organization.
+        /// Delete shipping rule Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId">Organization ID</param>
@@ -1159,6 +1165,44 @@ namespace Zippendo.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public Zippendo.Model.ListApiTokens401Response? Conflict()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<Zippendo.Model.ListApiTokens401Response>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict(out Zippendo.Model.ListApiTokens401Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
                 }
 
                 return result != null;

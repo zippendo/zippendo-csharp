@@ -42,6 +42,7 @@ namespace Zippendo.Model
         /// <param name="updatedAt">Last update timestamp (ISO 8601).</param>
         /// <param name="customerName">Customer full name.</param>
         /// <param name="customerEmail">Customer email address.</param>
+        /// <param name="type">Whether the order is a sale or a return of one.</param>
         /// <param name="brandId">Brand this record belongs to, or null when it is organization-wide</param>
         /// <param name="subtotalAmount">Order subtotal before shipping and tax.</param>
         /// <param name="totalAmount">Order grand total.</param>
@@ -50,7 +51,7 @@ namespace Zippendo.Model
         /// <param name="shippingRule">shippingRule</param>
         /// <param name="trackingStatus">Where the order&#39;s parcels are, from the tracking of its outbound shipments. With several shipments, an exception or a return shows first, then the shipment furthest behind. Left out while part of the order is not sent yet or has no tracking status.</param>
         [JsonConstructor]
-        public ListOrders200ResponseDataInner(string id, string orderNumber, StatusEnum status, long shipmentCount, ListOrders200ResponseDataInnerOrderChannel orderChannel, string createdAt, string updatedAt, Option<string?> customerName = default, Option<string?> customerEmail = default, string? brandId = default, Option<decimal?> subtotalAmount = default, Option<decimal?> totalAmount = default, Option<string?> currency = default, ListOrders200ResponseDataInnerDestination? destination = default, ListOrders200ResponseDataInnerShippingRule? shippingRule = default, Option<TrackingStatusEnum?> trackingStatus = default)
+        public ListOrders200ResponseDataInner(string id, string orderNumber, StatusEnum status, long shipmentCount, ListOrders200ResponseDataInnerOrderChannel orderChannel, string createdAt, string updatedAt, Option<string?> customerName = default, Option<string?> customerEmail = default, Option<TypeEnum?> type = default, string? brandId = default, Option<decimal?> subtotalAmount = default, Option<decimal?> totalAmount = default, Option<string?> currency = default, ListOrders200ResponseDataInnerDestination? destination = default, ListOrders200ResponseDataInnerShippingRule? shippingRule = default, Option<TrackingStatusEnum?> trackingStatus = default)
         {
             Id = id;
             OrderNumber = orderNumber;
@@ -61,6 +62,7 @@ namespace Zippendo.Model
             UpdatedAt = updatedAt;
             CustomerNameOption = customerName;
             CustomerEmailOption = customerEmail;
+            TypeOption = type;
             BrandId = brandId;
             SubtotalAmountOption = subtotalAmount;
             TotalAmountOption = totalAmount;
@@ -203,6 +205,88 @@ namespace Zippendo.Model
         /* <example>processing</example> */
         [JsonPropertyName("status")]
         public StatusEnum Status { get; set; }
+
+        /// <summary>
+        /// Whether the order is a sale or a return of one.
+        /// </summary>
+        /// <value>Whether the order is a sale or a return of one.</value>
+        public enum TypeEnum
+        {
+            /// <summary>
+            /// Enum Sale for value: sale
+            /// </summary>
+            Sale = 1,
+
+            /// <summary>
+            /// Enum Return for value: return
+            /// </summary>
+            Return = 2
+        }
+
+        /// <summary>
+        /// Returns a <see cref="TypeEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static TypeEnum TypeEnumFromString(string value)
+        {
+            if (value.Equals("sale"))
+                return TypeEnum.Sale;
+
+            if (value.Equals("return"))
+                return TypeEnum.Return;
+
+            throw new NotImplementedException($"Could not convert value to type TypeEnum: '{value}'");
+        }
+
+        /// <summary>
+        /// Returns a <see cref="TypeEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static TypeEnum? TypeEnumFromStringOrDefault(string value)
+        {
+            if (value.Equals("sale"))
+                return TypeEnum.Sale;
+
+            if (value.Equals("return"))
+                return TypeEnum.Return;
+
+            return null;
+        }
+
+        /// <summary>
+        /// Converts the <see cref="TypeEnum"/> to the json value
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static string TypeEnumToJsonValue(TypeEnum? value)
+        {
+            if (value == TypeEnum.Sale)
+                return "sale";
+
+            if (value == TypeEnum.Return)
+                return "return";
+
+            throw new NotImplementedException($"Value could not be handled: '{value}'");
+        }
+
+        /// <summary>
+        /// Used to track the state of Type
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<TypeEnum?> TypeOption { get; private set; }
+
+        /// <summary>
+        /// Whether the order is a sale or a return of one.
+        /// </summary>
+        /// <value>Whether the order is a sale or a return of one.</value>
+        /* <example>sale</example> */
+        [JsonPropertyName("type")]
+        public TypeEnum? Type { get { return this.TypeOption.Value; } set { this.TypeOption = new Option<TypeEnum?>(value); } }
 
         /// <summary>
         /// Where the order&#39;s parcels are, from the tracking of its outbound shipments. With several shipments, an exception or a return shows first, then the shipment furthest behind. Left out while part of the order is not sent yet or has no tracking status.
@@ -542,6 +626,7 @@ namespace Zippendo.Model
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("  CustomerName: ").Append(CustomerName).Append("\n");
             sb.Append("  CustomerEmail: ").Append(CustomerEmail).Append("\n");
+            sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  BrandId: ").Append(BrandId).Append("\n");
             sb.Append("  SubtotalAmount: ").Append(SubtotalAmount).Append("\n");
             sb.Append("  TotalAmount: ").Append(TotalAmount).Append("\n");
@@ -595,6 +680,7 @@ namespace Zippendo.Model
             Option<string?> updatedAt = default;
             Option<string?> customerName = default;
             Option<string?> customerEmail = default;
+            Option<ListOrders200ResponseDataInner.TypeEnum?> type = default;
             Option<string?> brandId = default;
             Option<decimal?> subtotalAmount = default;
             Option<decimal?> totalAmount = default;
@@ -646,6 +732,11 @@ namespace Zippendo.Model
                             break;
                         case "customerEmail":
                             customerEmail = new Option<string?>(utf8JsonReader.GetString());
+                            break;
+                        case "type":
+                            string? typeRawValue = utf8JsonReader.GetString();
+                            if (typeRawValue != null)
+                                type = new Option<ListOrders200ResponseDataInner.TypeEnum?>(ListOrders200ResponseDataInner.TypeEnumFromStringOrDefault(typeRawValue));
                             break;
                         case "brandId":
                             brandId = new Option<string?>(utf8JsonReader.GetString());
@@ -727,10 +818,13 @@ namespace Zippendo.Model
             if (updatedAt.IsSet && updatedAt.Value == null)
                 throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class ListOrders200ResponseDataInner.");
 
+            if (type.IsSet && type.Value == null)
+                throw new ArgumentNullException(nameof(type), "Property is not nullable for class ListOrders200ResponseDataInner.");
+
             if (trackingStatus.IsSet && trackingStatus.Value == null)
                 throw new ArgumentNullException(nameof(trackingStatus), "Property is not nullable for class ListOrders200ResponseDataInner.");
 
-            return new ListOrders200ResponseDataInner(id.Value!, orderNumber.Value!, status.Value!.Value!, shipmentCount.Value!.Value!, orderChannel.Value!, createdAt.Value!, updatedAt.Value!, customerName, customerEmail, brandId.Value!, subtotalAmount, totalAmount, currency, destination.Value!, shippingRule.Value!, trackingStatus);
+            return new ListOrders200ResponseDataInner(id.Value!, orderNumber.Value!, status.Value!.Value!, shipmentCount.Value!.Value!, orderChannel.Value!, createdAt.Value!, updatedAt.Value!, customerName, customerEmail, type, brandId.Value!, subtotalAmount, totalAmount, currency, destination.Value!, shippingRule.Value!, trackingStatus);
         }
 
         /// <summary>
@@ -798,6 +892,8 @@ namespace Zippendo.Model
                 else
                     writer.WriteNull("customerEmail");
 
+            var typeRawValue = ListOrders200ResponseDataInner.TypeEnumToJsonValue(listOrders200ResponseDataInner.TypeOption.Value!.Value);
+            writer.WriteString("type", typeRawValue);
             if (listOrders200ResponseDataInner.BrandId != null)
                 writer.WriteString("brandId", listOrders200ResponseDataInner.BrandId);
             else

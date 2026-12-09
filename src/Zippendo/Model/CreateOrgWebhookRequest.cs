@@ -100,7 +100,37 @@ namespace Zippendo.Model
             /// <summary>
             /// Enum TrackingUpdated for value: tracking.updated
             /// </summary>
-            TrackingUpdated = 9
+            TrackingUpdated = 9,
+
+            /// <summary>
+            /// Enum ReturnCreated for value: return.created
+            /// </summary>
+            ReturnCreated = 10,
+
+            /// <summary>
+            /// Enum ReturnApproved for value: return.approved
+            /// </summary>
+            ReturnApproved = 11,
+
+            /// <summary>
+            /// Enum ReturnRejected for value: return.rejected
+            /// </summary>
+            ReturnRejected = 12,
+
+            /// <summary>
+            /// Enum ReturnReceived for value: return.received
+            /// </summary>
+            ReturnReceived = 13,
+
+            /// <summary>
+            /// Enum ReturnRefunded for value: return.refunded
+            /// </summary>
+            ReturnRefunded = 14,
+
+            /// <summary>
+            /// Enum ReturnRefundDue for value: return.refund_due
+            /// </summary>
+            ReturnRefundDue = 15
         }
 
         /// <summary>
@@ -137,6 +167,24 @@ namespace Zippendo.Model
 
             if (value.Equals("tracking.updated"))
                 return EventsEnum.TrackingUpdated;
+
+            if (value.Equals("return.created"))
+                return EventsEnum.ReturnCreated;
+
+            if (value.Equals("return.approved"))
+                return EventsEnum.ReturnApproved;
+
+            if (value.Equals("return.rejected"))
+                return EventsEnum.ReturnRejected;
+
+            if (value.Equals("return.received"))
+                return EventsEnum.ReturnReceived;
+
+            if (value.Equals("return.refunded"))
+                return EventsEnum.ReturnRefunded;
+
+            if (value.Equals("return.refund_due"))
+                return EventsEnum.ReturnRefundDue;
 
             throw new NotImplementedException($"Could not convert value to type EventsEnum: '{value}'");
         }
@@ -175,6 +223,24 @@ namespace Zippendo.Model
             if (value.Equals("tracking.updated"))
                 return EventsEnum.TrackingUpdated;
 
+            if (value.Equals("return.created"))
+                return EventsEnum.ReturnCreated;
+
+            if (value.Equals("return.approved"))
+                return EventsEnum.ReturnApproved;
+
+            if (value.Equals("return.rejected"))
+                return EventsEnum.ReturnRejected;
+
+            if (value.Equals("return.received"))
+                return EventsEnum.ReturnReceived;
+
+            if (value.Equals("return.refunded"))
+                return EventsEnum.ReturnRefunded;
+
+            if (value.Equals("return.refund_due"))
+                return EventsEnum.ReturnRefundDue;
+
             return null;
         }
 
@@ -212,6 +278,24 @@ namespace Zippendo.Model
 
             if (value == EventsEnum.TrackingUpdated)
                 return "tracking.updated";
+
+            if (value == EventsEnum.ReturnCreated)
+                return "return.created";
+
+            if (value == EventsEnum.ReturnApproved)
+                return "return.approved";
+
+            if (value == EventsEnum.ReturnRejected)
+                return "return.rejected";
+
+            if (value == EventsEnum.ReturnReceived)
+                return "return.received";
+
+            if (value == EventsEnum.ReturnRefunded)
+                return "return.refunded";
+
+            if (value == EventsEnum.ReturnRefundDue)
+                return "return.refund_due";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }

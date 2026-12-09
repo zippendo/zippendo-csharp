@@ -125,6 +125,12 @@ namespace Zippendo.Client
             _jsonOptions.Converters.Add(new GetBillingUsage200ResponseZippyCreditsJsonConverter());
             _jsonOptions.Converters.Add(new GetOrder200ResponseJsonConverter());
             _jsonOptions.Converters.Add(new GetOrder200ResponseOrderLinesInnerJsonConverter());
+            _jsonOptions.Converters.Add(new GetOrder200ResponseReturnInfoJsonConverter());
+            _jsonOptions.Converters.Add(new GetOrder200ResponseReturnInfoFeeJsonConverter());
+            _jsonOptions.Converters.Add(new GetOrder200ResponseReturnInfoLinesInnerJsonConverter());
+            _jsonOptions.Converters.Add(new GetOrder200ResponseReturnInfoOriginalOrderJsonConverter());
+            _jsonOptions.Converters.Add(new GetOrder200ResponseReturnInfoRefundJsonConverter());
+            _jsonOptions.Converters.Add(new GetOrder200ResponseReturnOrdersInnerJsonConverter());
             _jsonOptions.Converters.Add(new GetOrder200ResponseShipmentsInnerJsonConverter());
             _jsonOptions.Converters.Add(new GetOrder200ResponseShipmentsInnerParcelsInnerJsonConverter());
             _jsonOptions.Converters.Add(new GetOrder200ResponseShipmentsInnerParcelsInnerOrderLinesInnerJsonConverter());

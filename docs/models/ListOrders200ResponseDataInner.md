@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **UpdatedAt** | **string** | Last update timestamp (ISO 8601). | 
 **CustomerName** | **string** | Customer full name. | [optional] 
 **CustomerEmail** | **string** | Customer email address. | [optional] 
+**Type** | **string** | Whether the order is a sale or a return of one. | [optional] 
 **BrandId** | **string** | Brand this record belongs to, or null when it is organization-wide | 
 **SubtotalAmount** | **decimal** | Order subtotal before shipping and tax. | [optional] 
 **TotalAmount** | **decimal** | Order grand total. | [optional] 

@@ -119,7 +119,7 @@ namespace Zippendo.Api
         /// Create return shipment
         /// </summary>
         /// <remarks>
-        /// Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 409 while a return for the same shipment is already being created.
+        /// Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 400 when items of the shipment are already on a return order, and 409 while a return for the same shipment or order is already being created.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId">Organization identifier.</param>
@@ -132,7 +132,7 @@ namespace Zippendo.Api
         /// Create return shipment
         /// </summary>
         /// <remarks>
-        /// Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 409 while a return for the same shipment is already being created.
+        /// Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 400 when items of the shipment are already on a return order, and 409 while a return for the same shipment or order is already being created.
         /// </remarks>
         /// <param name="orgId">Organization identifier.</param>
         /// <param name="shipmentId">Shipment identifier.</param>
@@ -2540,7 +2540,7 @@ namespace Zippendo.Api
         partial void OnErrorCreateReturnShipment(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string orgId, string shipmentId);
 
         /// <summary>
-        /// Create return shipment Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 409 while a return for the same shipment is already being created.
+        /// Create return shipment Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 400 when items of the shipment are already on a return order, and 409 while a return for the same shipment or order is already being created.
         /// </summary>
         /// <param name="orgId">Organization identifier.</param>
         /// <param name="shipmentId">Shipment identifier.</param>
@@ -2559,7 +2559,7 @@ namespace Zippendo.Api
         }
 
         /// <summary>
-        /// Create return shipment Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 409 while a return for the same shipment is already being created.
+        /// Create return shipment Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 400 when items of the shipment are already on a return order, and 409 while a return for the same shipment or order is already being created.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId">Organization identifier.</param>

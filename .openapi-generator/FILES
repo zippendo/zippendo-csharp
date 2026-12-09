@@ -101,6 +101,12 @@ docs/models/GetBillingUsage200ResponseShipments.md
 docs/models/GetBillingUsage200ResponseZippyCredits.md
 docs/models/GetOrder200Response.md
 docs/models/GetOrder200ResponseOrderLinesInner.md
+docs/models/GetOrder200ResponseReturnInfo.md
+docs/models/GetOrder200ResponseReturnInfoFee.md
+docs/models/GetOrder200ResponseReturnInfoLinesInner.md
+docs/models/GetOrder200ResponseReturnInfoOriginalOrder.md
+docs/models/GetOrder200ResponseReturnInfoRefund.md
+docs/models/GetOrder200ResponseReturnOrdersInner.md
 docs/models/GetOrder200ResponseShipmentsInner.md
 docs/models/GetOrder200ResponseShipmentsInnerParcelsInner.md
 docs/models/GetOrder200ResponseShipmentsInnerParcelsInnerOrderLinesInner.md
@@ -326,6 +332,12 @@ src/Zippendo/Model/GetBillingUsage200ResponseShipments.cs
 src/Zippendo/Model/GetBillingUsage200ResponseZippyCredits.cs
 src/Zippendo/Model/GetOrder200Response.cs
 src/Zippendo/Model/GetOrder200ResponseOrderLinesInner.cs
+src/Zippendo/Model/GetOrder200ResponseReturnInfo.cs
+src/Zippendo/Model/GetOrder200ResponseReturnInfoFee.cs
+src/Zippendo/Model/GetOrder200ResponseReturnInfoLinesInner.cs
+src/Zippendo/Model/GetOrder200ResponseReturnInfoOriginalOrder.cs
+src/Zippendo/Model/GetOrder200ResponseReturnInfoRefund.cs
+src/Zippendo/Model/GetOrder200ResponseReturnOrdersInner.cs
 src/Zippendo/Model/GetOrder200ResponseShipmentsInner.cs
 src/Zippendo/Model/GetOrder200ResponseShipmentsInnerParcelsInner.cs
 src/Zippendo/Model/GetOrder200ResponseShipmentsInnerParcelsInnerOrderLinesInner.cs
