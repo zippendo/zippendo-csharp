@@ -34,7 +34,7 @@ namespace Zippendo.Model
         /// Initializes a new instance of the <see cref="CreateOrderChannelRequest" /> class.
         /// </summary>
         /// <param name="name">Display name for the channel.</param>
-        /// <param name="type">Type of the order channel. Platform channels (Shopify, WooCommerce) are created via their connect flows.</param>
+        /// <param name="type">Type of the order channel. Platform channels (Shopify, WooCommerce, Magento) are created via their connect flows.</param>
         /// <param name="brandId">Brand this channel belongs to; null for organization-wide</param>
         /// <param name="enabled">Whether the channel is active. (default to true)</param>
         /// <param name="role">What Zippendo is used for on this channel. &#x60;orders_and_rates&#x60; (default) imports orders and serves checkout rates. &#x60;rates_only&#x60; serves checkout rates and service-point selection ONLY — orders are owned by an external system such as a WMS, nothing is imported, and no fulfillment or tracking is pushed back to the platform. (default to RoleEnum.OrdersAndRates)</param>
@@ -54,9 +54,9 @@ namespace Zippendo.Model
         partial void OnCreated();
 
         /// <summary>
-        /// Type of the order channel. Platform channels (Shopify, WooCommerce) are created via their connect flows.
+        /// Type of the order channel. Platform channels (Shopify, WooCommerce, Magento) are created via their connect flows.
         /// </summary>
-        /// <value>Type of the order channel. Platform channels (Shopify, WooCommerce) are created via their connect flows.</value>
+        /// <value>Type of the order channel. Platform channels (Shopify, WooCommerce, Magento) are created via their connect flows.</value>
         public enum TypeEnum
         {
             /// <summary>
@@ -121,9 +121,9 @@ namespace Zippendo.Model
         }
 
         /// <summary>
-        /// Type of the order channel. Platform channels (Shopify, WooCommerce) are created via their connect flows.
+        /// Type of the order channel. Platform channels (Shopify, WooCommerce, Magento) are created via their connect flows.
         /// </summary>
-        /// <value>Type of the order channel. Platform channels (Shopify, WooCommerce) are created via their connect flows.</value>
+        /// <value>Type of the order channel. Platform channels (Shopify, WooCommerce, Magento) are created via their connect flows.</value>
         /* <example>custom</example> */
         [JsonPropertyName("type")]
         public TypeEnum Type { get; set; }

@@ -37,12 +37,12 @@ namespace Zippendo.Model
         /// <param name="webhookId">External webhook identifier for management.</param>
         /// <param name="webhookIds">Registered WooCommerce webhook ids.</param>
         /// <param name="webhookSecretCreatedAt">When the custom channel&#39;s webhook signing secret was issued. A non-secret signal so clients can show that a secret exists; the secret itself is never returned after creation.</param>
-        /// <param name="siteUrl">WooCommerce store URL.</param>
+        /// <param name="siteUrl">Store URL of a WooCommerce or Magento channel.</param>
         /// <param name="autoFulfill">Push tracking back to the platform when a shipment is dispatched. Enabled by default (opt-out) — set to false to disable write-back; an unset value still syncs.</param>
         /// <param name="checkoutTokenCreatedAt">When the checkout token was issued (internal; never exposed in API responses).</param>
         /// <param name="autoSync">Periodically poll the channel for new orders. (default to false)</param>
         /// <param name="syncIntervalMinutes">Polling interval in minutes (5-1440). (default to 15)</param>
-        /// <param name="autoShipOnCreate">Create a shipment automatically when an order arrives. (default to false)</param>
+        /// <param name="autoShipOnCreate">Send the shipment to the carrier automatically when an incoming order matches a shipping rule. (default to false)</param>
         /// <param name="defaultCarrierId">Default carrier ID for auto-shipping.</param>
         /// <param name="defaultProductId">Default carrier product ID for auto-shipping.</param>
         /// <param name="defaultAddressId">Default sender address ID for auto-shipping.</param>
@@ -136,9 +136,9 @@ namespace Zippendo.Model
         public Option<string?> SiteUrlOption { get; private set; }
 
         /// <summary>
-        /// WooCommerce store URL.
+        /// Store URL of a WooCommerce or Magento channel.
         /// </summary>
-        /// <value>WooCommerce store URL.</value>
+        /// <value>Store URL of a WooCommerce or Magento channel.</value>
         /* <example>https://butik.dk</example> */
         [JsonPropertyName("siteUrl")]
         public string? SiteUrl { get { return this.SiteUrlOption.Value; } set { this.SiteUrlOption = new Option<string?>(value); } }
@@ -190,9 +190,9 @@ namespace Zippendo.Model
         public int SyncIntervalMinutes { get; set; }
 
         /// <summary>
-        /// Create a shipment automatically when an order arrives.
+        /// Send the shipment to the carrier automatically when an incoming order matches a shipping rule.
         /// </summary>
-        /// <value>Create a shipment automatically when an order arrives.</value>
+        /// <value>Send the shipment to the carrier automatically when an incoming order matches a shipping rule.</value>
         /* <example>false</example> */
         [JsonPropertyName("autoShipOnCreate")]
         public bool AutoShipOnCreate { get; set; }

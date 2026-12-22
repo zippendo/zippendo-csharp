@@ -6,11 +6,11 @@ Partial channel settings to merge into existing settings. Server-managed fields 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **UseWebhooks** | **bool** | Use webhooks for real-time order sync. | [optional] 
-**SiteUrl** | **string** | WooCommerce store URL. | [optional] 
+**SiteUrl** | **string** | Store URL of a WooCommerce or Magento channel. | [optional] 
 **AutoFulfill** | **bool** | Push tracking back to the platform when a shipment is dispatched. Enabled by default (opt-out) — set to false to disable write-back; an unset value still syncs. | [optional] 
 **AutoSync** | **bool** | Periodically poll the channel for new orders. | [optional] 
 **SyncIntervalMinutes** | **int** | Polling interval in minutes (5-1440). | [optional] 
-**AutoShipOnCreate** | **bool** | Create a shipment automatically when an order arrives. | [optional] 
+**AutoShipOnCreate** | **bool** | Send the shipment to the carrier automatically when an incoming order matches a shipping rule. | [optional] 
 **DefaultCarrierId** | **string** | Default carrier ID for auto-shipping. | [optional] 
 **DefaultProductId** | **string** | Default carrier product ID for auto-shipping. | [optional] 
 **DefaultAddressId** | **string** | Default sender address ID for auto-shipping. | [optional] 

@@ -95,7 +95,12 @@ namespace Zippendo.Model
             /// <summary>
             /// Enum Custom for value: custom
             /// </summary>
-            Custom = 4
+            Custom = 4,
+
+            /// <summary>
+            /// Enum Magento for value: magento
+            /// </summary>
+            Magento = 5
         }
 
         /// <summary>
@@ -117,6 +122,9 @@ namespace Zippendo.Model
 
             if (value.Equals("custom"))
                 return TypeEnum.Custom;
+
+            if (value.Equals("magento"))
+                return TypeEnum.Magento;
 
             throw new NotImplementedException($"Could not convert value to type TypeEnum: '{value}'");
         }
@@ -140,6 +148,9 @@ namespace Zippendo.Model
             if (value.Equals("custom"))
                 return TypeEnum.Custom;
 
+            if (value.Equals("magento"))
+                return TypeEnum.Magento;
+
             return null;
         }
 
@@ -162,6 +173,9 @@ namespace Zippendo.Model
 
             if (value == TypeEnum.Custom)
                 return "custom";
+
+            if (value == TypeEnum.Magento)
+                return "magento";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }

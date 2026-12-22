@@ -98,7 +98,7 @@ Generates (or rotates) the custom channel's webhook signing secret used to authe
 
 Delete order channel
 
-Deletes an order channel and cascades deletion of its orders.
+Deletes an order channel and its orders, including the channel's return orders with their refund records and return photos. Its shipments stay, without the link to their order.
 
 
 ### Parameters

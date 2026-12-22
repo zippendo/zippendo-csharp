@@ -947,384 +947,389 @@ namespace Zippendo.Model
             SHOPCLAIMEDBYANOTHERORG = 160,
 
             /// <summary>
+            /// Enum MAGENTOCONNECTFAILED for value: MAGENTO_CONNECT_FAILED
+            /// </summary>
+            MAGENTOCONNECTFAILED = 161,
+
+            /// <summary>
             /// Enum WOOCOMMERCECONNECTFAILED for value: WOOCOMMERCE_CONNECT_FAILED
             /// </summary>
-            WOOCOMMERCECONNECTFAILED = 161,
+            WOOCOMMERCECONNECTFAILED = 162,
 
             /// <summary>
             /// Enum WOOCOMMERCEAUTHSTATEINVALID for value: WOOCOMMERCE_AUTH_STATE_INVALID
             /// </summary>
-            WOOCOMMERCEAUTHSTATEINVALID = 162,
+            WOOCOMMERCEAUTHSTATEINVALID = 163,
 
             /// <summary>
             /// Enum CHECKOUTTOKENINVALID for value: CHECKOUT_TOKEN_INVALID
             /// </summary>
-            CHECKOUTTOKENINVALID = 163,
+            CHECKOUTTOKENINVALID = 164,
 
             /// <summary>
             /// Enum ORDERCHANNELTYPEUNSUPPORTED for value: ORDER_CHANNEL_TYPE_UNSUPPORTED
             /// </summary>
-            ORDERCHANNELTYPEUNSUPPORTED = 164,
+            ORDERCHANNELTYPEUNSUPPORTED = 165,
 
             /// <summary>
             /// Enum PRINTERNOTFOUND for value: PRINTER_NOT_FOUND
             /// </summary>
-            PRINTERNOTFOUND = 165,
+            PRINTERNOTFOUND = 166,
 
             /// <summary>
             /// Enum PRINTEROFFLINE for value: PRINTER_OFFLINE
             /// </summary>
-            PRINTEROFFLINE = 166,
+            PRINTEROFFLINE = 167,
 
             /// <summary>
             /// Enum PRINTERAUTHTIMEOUT for value: PRINTER_AUTH_TIMEOUT
             /// </summary>
-            PRINTERAUTHTIMEOUT = 167,
+            PRINTERAUTHTIMEOUT = 168,
 
             /// <summary>
             /// Enum PRINTERJOBNOTFOUND for value: PRINTER_JOB_NOT_FOUND
             /// </summary>
-            PRINTERJOBNOTFOUND = 168,
+            PRINTERJOBNOTFOUND = 169,
 
             /// <summary>
             /// Enum ORGINTEGRATIONNOTFOUND for value: ORG_INTEGRATION_NOT_FOUND
             /// </summary>
-            ORGINTEGRATIONNOTFOUND = 169,
+            ORGINTEGRATIONNOTFOUND = 170,
 
             /// <summary>
             /// Enum ORGWEBHOOKNOTFOUND for value: ORG_WEBHOOK_NOT_FOUND
             /// </summary>
-            ORGWEBHOOKNOTFOUND = 170,
+            ORGWEBHOOKNOTFOUND = 171,
 
             /// <summary>
             /// Enum AUTOMATIONNOTFOUND for value: AUTOMATION_NOT_FOUND
             /// </summary>
-            AUTOMATIONNOTFOUND = 171,
+            AUTOMATIONNOTFOUND = 172,
 
             /// <summary>
             /// Enum AUTOMATIONINVALID for value: AUTOMATION_INVALID
             /// </summary>
-            AUTOMATIONINVALID = 172,
+            AUTOMATIONINVALID = 173,
 
             /// <summary>
             /// Enum ZIPPYDISABLED for value: ZIPPY_DISABLED
             /// </summary>
-            ZIPPYDISABLED = 173,
+            ZIPPYDISABLED = 174,
 
             /// <summary>
             /// Enum CONVERSATIONNOTFOUND for value: CONVERSATION_NOT_FOUND
             /// </summary>
-            CONVERSATIONNOTFOUND = 174,
+            CONVERSATIONNOTFOUND = 175,
 
             /// <summary>
             /// Enum FILTERINVALID for value: FILTER_INVALID
             /// </summary>
-            FILTERINVALID = 175,
+            FILTERINVALID = 176,
 
             /// <summary>
             /// Enum SAVEDVIEWNOTFOUND for value: SAVED_VIEW_NOT_FOUND
             /// </summary>
-            SAVEDVIEWNOTFOUND = 176,
+            SAVEDVIEWNOTFOUND = 177,
 
             /// <summary>
             /// Enum SAVEDVIEWLIMITREACHED for value: SAVED_VIEW_LIMIT_REACHED
             /// </summary>
-            SAVEDVIEWLIMITREACHED = 177,
+            SAVEDVIEWLIMITREACHED = 178,
 
             /// <summary>
             /// Enum RETURNPORTALNOTFOUND for value: RETURN_PORTAL_NOT_FOUND
             /// </summary>
-            RETURNPORTALNOTFOUND = 178,
+            RETURNPORTALNOTFOUND = 179,
 
             /// <summary>
             /// Enum RETURNPORTALEXISTS for value: RETURN_PORTAL_EXISTS
             /// </summary>
-            RETURNPORTALEXISTS = 179,
+            RETURNPORTALEXISTS = 180,
 
             /// <summary>
             /// Enum RETURNPORTALSLUGTAKEN for value: RETURN_PORTAL_SLUG_TAKEN
             /// </summary>
-            RETURNPORTALSLUGTAKEN = 180,
+            RETURNPORTALSLUGTAKEN = 181,
 
             /// <summary>
             /// Enum RETURNPORTALINUSE for value: RETURN_PORTAL_IN_USE
             /// </summary>
-            RETURNPORTALINUSE = 181,
+            RETURNPORTALINUSE = 182,
 
             /// <summary>
             /// Enum RETURNPORTALDOMAININVALID for value: RETURN_PORTAL_DOMAIN_INVALID
             /// </summary>
-            RETURNPORTALDOMAININVALID = 182,
+            RETURNPORTALDOMAININVALID = 183,
 
             /// <summary>
             /// Enum RETURNPORTALDOMAINTAKEN for value: RETURN_PORTAL_DOMAIN_TAKEN
             /// </summary>
-            RETURNPORTALDOMAINTAKEN = 183,
+            RETURNPORTALDOMAINTAKEN = 184,
 
             /// <summary>
             /// Enum RETURNPORTALDOMAINSUNAVAILABLE for value: RETURN_PORTAL_DOMAINS_UNAVAILABLE
             /// </summary>
-            RETURNPORTALDOMAINSUNAVAILABLE = 184,
+            RETURNPORTALDOMAINSUNAVAILABLE = 185,
 
             /// <summary>
             /// Enum RETURNPORTALDOMAINPROVIDERERROR for value: RETURN_PORTAL_DOMAIN_PROVIDER_ERROR
             /// </summary>
-            RETURNPORTALDOMAINPROVIDERERROR = 185,
+            RETURNPORTALDOMAINPROVIDERERROR = 186,
 
             /// <summary>
             /// Enum RETURNREASONNOTFOUND for value: RETURN_REASON_NOT_FOUND
             /// </summary>
-            RETURNREASONNOTFOUND = 186,
+            RETURNREASONNOTFOUND = 187,
 
             /// <summary>
             /// Enum RETURNMETHODNOTFOUND for value: RETURN_METHOD_NOT_FOUND
             /// </summary>
-            RETURNMETHODNOTFOUND = 187,
+            RETURNMETHODNOTFOUND = 188,
 
             /// <summary>
             /// Enum RETURNMETHODUNAVAILABLE for value: RETURN_METHOD_UNAVAILABLE
             /// </summary>
-            RETURNMETHODUNAVAILABLE = 188,
+            RETURNMETHODUNAVAILABLE = 189,
 
             /// <summary>
             /// Enum RETURNMETHODINUSE for value: RETURN_METHOD_IN_USE
             /// </summary>
-            RETURNMETHODINUSE = 189,
+            RETURNMETHODINUSE = 190,
 
             /// <summary>
             /// Enum RETURNORDERNOTFOUND for value: RETURN_ORDER_NOT_FOUND
             /// </summary>
-            RETURNORDERNOTFOUND = 190,
+            RETURNORDERNOTFOUND = 191,
 
             /// <summary>
             /// Enum RETURNWINDOWEXPIRED for value: RETURN_WINDOW_EXPIRED
             /// </summary>
-            RETURNWINDOWEXPIRED = 191,
+            RETURNWINDOWEXPIRED = 192,
 
             /// <summary>
             /// Enum RETURNNOTELIGIBLE for value: RETURN_NOT_ELIGIBLE
             /// </summary>
-            RETURNNOTELIGIBLE = 192,
+            RETURNNOTELIGIBLE = 193,
 
             /// <summary>
             /// Enum RETURNLOOKUPFAILED for value: RETURN_LOOKUP_FAILED
             /// </summary>
-            RETURNLOOKUPFAILED = 193,
+            RETURNLOOKUPFAILED = 194,
 
             /// <summary>
             /// Enum RETURNORDERNOTSHIPPED for value: RETURN_ORDER_NOT_SHIPPED
             /// </summary>
-            RETURNORDERNOTSHIPPED = 194,
+            RETURNORDERNOTSHIPPED = 195,
 
             /// <summary>
             /// Enum RETURNORDERFULLYRETURNED for value: RETURN_ORDER_FULLY_RETURNED
             /// </summary>
-            RETURNORDERFULLYRETURNED = 195,
+            RETURNORDERFULLYRETURNED = 196,
 
             /// <summary>
             /// Enum RETURNSESSIONEXPIRED for value: RETURN_SESSION_EXPIRED
             /// </summary>
-            RETURNSESSIONEXPIRED = 196,
+            RETURNSESSIONEXPIRED = 197,
 
             /// <summary>
             /// Enum RETURNDETAILSREQUIRED for value: RETURN_DETAILS_REQUIRED
             /// </summary>
-            RETURNDETAILSREQUIRED = 197,
+            RETURNDETAILSREQUIRED = 198,
 
             /// <summary>
             /// Enum RETURNPHOTOLIMITREACHED for value: RETURN_PHOTO_LIMIT_REACHED
             /// </summary>
-            RETURNPHOTOLIMITREACHED = 198,
+            RETURNPHOTOLIMITREACHED = 199,
 
             /// <summary>
             /// Enum RETURNNOTPENDING for value: RETURN_NOT_PENDING
             /// </summary>
-            RETURNNOTPENDING = 199,
+            RETURNNOTPENDING = 200,
 
             /// <summary>
             /// Enum RETURNAPPROVALNOTATTEMPTED for value: RETURN_APPROVAL_NOT_ATTEMPTED
             /// </summary>
-            RETURNAPPROVALNOTATTEMPTED = 200,
+            RETURNAPPROVALNOTATTEMPTED = 201,
 
             /// <summary>
             /// Enum RETURNNOTRECEIVABLE for value: RETURN_NOT_RECEIVABLE
             /// </summary>
-            RETURNNOTRECEIVABLE = 201,
+            RETURNNOTRECEIVABLE = 202,
 
             /// <summary>
             /// Enum RETURNNOTREFUNDABLE for value: RETURN_NOT_REFUNDABLE
             /// </summary>
-            RETURNNOTREFUNDABLE = 202,
+            RETURNNOTREFUNDABLE = 203,
 
             /// <summary>
             /// Enum RETURNREFUNDFAILED for value: RETURN_REFUND_FAILED
             /// </summary>
-            RETURNREFUNDFAILED = 203,
+            RETURNREFUNDFAILED = 204,
 
             /// <summary>
             /// Enum RETURNREFUNDINPROGRESS for value: RETURN_REFUND_IN_PROGRESS
             /// </summary>
-            RETURNREFUNDINPROGRESS = 204,
+            RETURNREFUNDINPROGRESS = 205,
 
             /// <summary>
             /// Enum ADMINFORBIDDEN for value: ADMIN_FORBIDDEN
             /// </summary>
-            ADMINFORBIDDEN = 205,
+            ADMINFORBIDDEN = 206,
 
             /// <summary>
             /// Enum JOBHANDLERNOTREGISTERED for value: JOB_HANDLER_NOT_REGISTERED
             /// </summary>
-            JOBHANDLERNOTREGISTERED = 206,
+            JOBHANDLERNOTREGISTERED = 207,
 
             /// <summary>
             /// Enum JOBQUEUENOTCONFIGURED for value: JOB_QUEUE_NOT_CONFIGURED
             /// </summary>
-            JOBQUEUENOTCONFIGURED = 207,
+            JOBQUEUENOTCONFIGURED = 208,
 
             /// <summary>
             /// Enum JOBENQUEUEFAILED for value: JOB_ENQUEUE_FAILED
             /// </summary>
-            JOBENQUEUEFAILED = 208,
+            JOBENQUEUEFAILED = 209,
 
             /// <summary>
             /// Enum JOBPAYLOADINVALID for value: JOB_PAYLOAD_INVALID
             /// </summary>
-            JOBPAYLOADINVALID = 209,
+            JOBPAYLOADINVALID = 210,
 
             /// <summary>
             /// Enum EMAILSENDFAILED for value: EMAIL_SEND_FAILED
             /// </summary>
-            EMAILSENDFAILED = 210,
+            EMAILSENDFAILED = 211,
 
             /// <summary>
             /// Enum INTEGRATIONDELIVERYFAILED for value: INTEGRATION_DELIVERY_FAILED
             /// </summary>
-            INTEGRATIONDELIVERYFAILED = 211,
+            INTEGRATIONDELIVERYFAILED = 212,
 
             /// <summary>
             /// Enum WEBHOOKDELIVERYFAILED for value: WEBHOOK_DELIVERY_FAILED
             /// </summary>
-            WEBHOOKDELIVERYFAILED = 212,
+            WEBHOOKDELIVERYFAILED = 213,
 
             /// <summary>
             /// Enum DOCUMENTGENERATIONFAILED for value: DOCUMENT_GENERATION_FAILED
             /// </summary>
-            DOCUMENTGENERATIONFAILED = 213,
+            DOCUMENTGENERATIONFAILED = 214,
 
             /// <summary>
             /// Enum AIUNAVAILABLE for value: AI_UNAVAILABLE
             /// </summary>
-            AIUNAVAILABLE = 214,
+            AIUNAVAILABLE = 215,
 
             /// <summary>
             /// Enum MIGRATIONPROVIDERUNKNOWN for value: MIGRATION_PROVIDER_UNKNOWN
             /// </summary>
-            MIGRATIONPROVIDERUNKNOWN = 215,
+            MIGRATIONPROVIDERUNKNOWN = 216,
 
             /// <summary>
             /// Enum MIGRATIONSOURCETOKENINVALID for value: MIGRATION_SOURCE_TOKEN_INVALID
             /// </summary>
-            MIGRATIONSOURCETOKENINVALID = 216,
+            MIGRATIONSOURCETOKENINVALID = 217,
 
             /// <summary>
             /// Enum MIGRATIONSOURCEUNREACHABLE for value: MIGRATION_SOURCE_UNREACHABLE
             /// </summary>
-            MIGRATIONSOURCEUNREACHABLE = 217,
+            MIGRATIONSOURCEUNREACHABLE = 218,
 
             /// <summary>
             /// Enum MIGRATIONNOTFOUND for value: MIGRATION_NOT_FOUND
             /// </summary>
-            MIGRATIONNOTFOUND = 218,
+            MIGRATIONNOTFOUND = 219,
 
             /// <summary>
             /// Enum MIGRATIONINPROGRESS for value: MIGRATION_IN_PROGRESS
             /// </summary>
-            MIGRATIONINPROGRESS = 219,
+            MIGRATIONINPROGRESS = 220,
 
             /// <summary>
             /// Enum WMSCONNECTIONNOTFOUND for value: WMS_CONNECTION_NOT_FOUND
             /// </summary>
-            WMSCONNECTIONNOTFOUND = 220,
+            WMSCONNECTIONNOTFOUND = 221,
 
             /// <summary>
             /// Enum WMSCONNECTIONCONFIGINVALID for value: WMS_CONNECTION_CONFIG_INVALID
             /// </summary>
-            WMSCONNECTIONCONFIGINVALID = 221,
+            WMSCONNECTIONCONFIGINVALID = 222,
 
             /// <summary>
             /// Enum WMSCONNECTIONDISABLED for value: WMS_CONNECTION_DISABLED
             /// </summary>
-            WMSCONNECTIONDISABLED = 222,
+            WMSCONNECTIONDISABLED = 223,
 
             /// <summary>
             /// Enum WMSACCOUNTMISMATCH for value: WMS_ACCOUNT_MISMATCH
             /// </summary>
-            WMSACCOUNTMISMATCH = 223,
+            WMSACCOUNTMISMATCH = 224,
 
             /// <summary>
             /// Enum WMSHOSTIDUNMAPPED for value: WMS_HOST_ID_UNMAPPED
             /// </summary>
-            WMSHOSTIDUNMAPPED = 224,
+            WMSHOSTIDUNMAPPED = 225,
 
             /// <summary>
             /// Enum WMSSERVICEPOINTREQUIRED for value: WMS_SERVICE_POINT_REQUIRED
             /// </summary>
-            WMSSERVICEPOINTREQUIRED = 225,
+            WMSSERVICEPOINTREQUIRED = 226,
 
             /// <summary>
             /// Enum WMSDANGEROUSGOODSUNSUPPORTED for value: WMS_DANGEROUS_GOODS_UNSUPPORTED
             /// </summary>
-            WMSDANGEROUSGOODSUNSUPPORTED = 226,
+            WMSDANGEROUSGOODSUNSUPPORTED = 227,
 
             /// <summary>
             /// Enum WMSLABELINPROGRESS for value: WMS_LABEL_IN_PROGRESS
             /// </summary>
-            WMSLABELINPROGRESS = 227,
+            WMSLABELINPROGRESS = 228,
 
             /// <summary>
             /// Enum WMSLABELALREADYBOOKED for value: WMS_LABEL_ALREADY_BOOKED
             /// </summary>
-            WMSLABELALREADYBOOKED = 228,
+            WMSLABELALREADYBOOKED = 229,
 
             /// <summary>
             /// Enum WMSPROVIDERCREDENTIALSINVALID for value: WMS_PROVIDER_CREDENTIALS_INVALID
             /// </summary>
-            WMSPROVIDERCREDENTIALSINVALID = 229,
+            WMSPROVIDERCREDENTIALSINVALID = 230,
 
             /// <summary>
             /// Enum WMSPROVIDERREQUESTFAILED for value: WMS_PROVIDER_REQUEST_FAILED
             /// </summary>
-            WMSPROVIDERREQUESTFAILED = 230,
+            WMSPROVIDERREQUESTFAILED = 231,
 
             /// <summary>
             /// Enum WMSLABELCOUNTMISMATCH for value: WMS_LABEL_COUNT_MISMATCH
             /// </summary>
-            WMSLABELCOUNTMISMATCH = 231,
+            WMSLABELCOUNTMISMATCH = 232,
 
             /// <summary>
             /// Enum DATAEXPORTNOTFOUND for value: DATA_EXPORT_NOT_FOUND
             /// </summary>
-            DATAEXPORTNOTFOUND = 232,
+            DATAEXPORTNOTFOUND = 233,
 
             /// <summary>
             /// Enum DATAEXPORTINPROGRESS for value: DATA_EXPORT_IN_PROGRESS
             /// </summary>
-            DATAEXPORTINPROGRESS = 233,
+            DATAEXPORTINPROGRESS = 234,
 
             /// <summary>
             /// Enum DATAEXPORTNOTREADY for value: DATA_EXPORT_NOT_READY
             /// </summary>
-            DATAEXPORTNOTREADY = 234,
+            DATAEXPORTNOTREADY = 235,
 
             /// <summary>
             /// Enum DATAEXPORTEXPIRED for value: DATA_EXPORT_EXPIRED
             /// </summary>
-            DATAEXPORTEXPIRED = 235,
+            DATAEXPORTEXPIRED = 236,
 
             /// <summary>
             /// Enum DATAEXPORTFAILED for value: DATA_EXPORT_FAILED
             /// </summary>
-            DATAEXPORTFAILED = 236
+            DATAEXPORTFAILED = 237
         }
 
         /// <summary>
@@ -1814,6 +1819,9 @@ namespace Zippendo.Model
 
             if (value.Equals("SHOP_CLAIMED_BY_ANOTHER_ORG"))
                 return CodeEnum.SHOPCLAIMEDBYANOTHERORG;
+
+            if (value.Equals("MAGENTO_CONNECT_FAILED"))
+                return CodeEnum.MAGENTOCONNECTFAILED;
 
             if (value.Equals("WOOCOMMERCE_CONNECT_FAILED"))
                 return CodeEnum.WOOCOMMERCECONNECTFAILED;
@@ -2533,6 +2541,9 @@ namespace Zippendo.Model
             if (value.Equals("SHOP_CLAIMED_BY_ANOTHER_ORG"))
                 return CodeEnum.SHOPCLAIMEDBYANOTHERORG;
 
+            if (value.Equals("MAGENTO_CONNECT_FAILED"))
+                return CodeEnum.MAGENTOCONNECTFAILED;
+
             if (value.Equals("WOOCOMMERCE_CONNECT_FAILED"))
                 return CodeEnum.WOOCOMMERCECONNECTFAILED;
 
@@ -3251,6 +3262,9 @@ namespace Zippendo.Model
 
             if (value == CodeEnum.SHOPCLAIMEDBYANOTHERORG)
                 return "SHOP_CLAIMED_BY_ANOTHER_ORG";
+
+            if (value == CodeEnum.MAGENTOCONNECTFAILED)
+                return "MAGENTO_CONNECT_FAILED";
 
             if (value == CodeEnum.WOOCOMMERCECONNECTFAILED)
                 return "WOOCOMMERCE_CONNECT_FAILED";

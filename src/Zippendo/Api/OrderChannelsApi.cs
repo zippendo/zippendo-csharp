@@ -92,7 +92,7 @@ namespace Zippendo.Api
         /// Delete order channel
         /// </summary>
         /// <remarks>
-        /// Deletes an order channel and cascades deletion of its orders.
+        /// Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId">Organization ID.</param>
@@ -105,7 +105,7 @@ namespace Zippendo.Api
         /// Delete order channel
         /// </summary>
         /// <remarks>
-        /// Deletes an order channel and cascades deletion of its orders.
+        /// Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
         /// </remarks>
         /// <param name="orgId">Organization ID.</param>
         /// <param name="channelId">Order channel ID.</param>
@@ -1476,7 +1476,7 @@ namespace Zippendo.Api
         partial void OnErrorDeleteOrderChannel(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string orgId, string channelId);
 
         /// <summary>
-        /// Delete order channel Deletes an order channel and cascades deletion of its orders.
+        /// Delete order channel Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
         /// </summary>
         /// <param name="orgId">Organization ID.</param>
         /// <param name="channelId">Order channel ID.</param>
@@ -1495,7 +1495,7 @@ namespace Zippendo.Api
         }
 
         /// <summary>
-        /// Delete order channel Deletes an order channel and cascades deletion of its orders.
+        /// Delete order channel Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId">Organization ID.</param>

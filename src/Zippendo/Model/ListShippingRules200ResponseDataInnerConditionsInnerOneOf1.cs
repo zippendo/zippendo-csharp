@@ -38,7 +38,7 @@ namespace Zippendo.Model
         /// <param name="value">Price value to compare against</param>
         /// <param name="shippingPrice">Shipping price when condition matches</param>
         /// <param name="currency">ISO 4217 currency code</param>
-        /// <param name="priceType">Whether to compare against subtotal (before discounts) or total (after discounts) (default to PriceTypeEnum.Total)</param>
+        /// <param name="priceType">Which cart value the condition compares. &#x60;subtotal&#x60; is the sum of item price × quantity; &#x60;total&#x60; is the &#x60;totalPriceCents&#x60; sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends. (default to PriceTypeEnum.Total)</param>
         [JsonConstructor]
         public ListShippingRules200ResponseDataInnerConditionsInnerOneOf1(TypeEnum type, OperatorEnum @operator, decimal value, decimal shippingPrice, string currency, PriceTypeEnum priceType = PriceTypeEnum.Total)
         {
@@ -232,9 +232,9 @@ namespace Zippendo.Model
         public OperatorEnum Operator { get; set; }
 
         /// <summary>
-        /// Whether to compare against subtotal (before discounts) or total (after discounts)
+        /// Which cart value the condition compares. &#x60;subtotal&#x60; is the sum of item price × quantity; &#x60;total&#x60; is the &#x60;totalPriceCents&#x60; sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends.
         /// </summary>
-        /// <value>Whether to compare against subtotal (before discounts) or total (after discounts)</value>
+        /// <value>Which cart value the condition compares. &#x60;subtotal&#x60; is the sum of item price × quantity; &#x60;total&#x60; is the &#x60;totalPriceCents&#x60; sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends.</value>
         public enum PriceTypeEnum
         {
             /// <summary>
@@ -299,9 +299,9 @@ namespace Zippendo.Model
         }
 
         /// <summary>
-        /// Whether to compare against subtotal (before discounts) or total (after discounts)
+        /// Which cart value the condition compares. &#x60;subtotal&#x60; is the sum of item price × quantity; &#x60;total&#x60; is the &#x60;totalPriceCents&#x60; sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends.
         /// </summary>
-        /// <value>Whether to compare against subtotal (before discounts) or total (after discounts)</value>
+        /// <value>Which cart value the condition compares. &#x60;subtotal&#x60; is the sum of item price × quantity; &#x60;total&#x60; is the &#x60;totalPriceCents&#x60; sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends.</value>
         /* <example>total</example> */
         [JsonPropertyName("priceType")]
         public PriceTypeEnum PriceType { get; set; }

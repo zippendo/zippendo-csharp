@@ -34,11 +34,11 @@ namespace Zippendo.Model
         /// Initializes a new instance of the <see cref="UpdateOrderChannelRequestSettings" /> class.
         /// </summary>
         /// <param name="useWebhooks">Use webhooks for real-time order sync.</param>
-        /// <param name="siteUrl">WooCommerce store URL.</param>
+        /// <param name="siteUrl">Store URL of a WooCommerce or Magento channel.</param>
         /// <param name="autoFulfill">Push tracking back to the platform when a shipment is dispatched. Enabled by default (opt-out) — set to false to disable write-back; an unset value still syncs.</param>
         /// <param name="autoSync">Periodically poll the channel for new orders.</param>
         /// <param name="syncIntervalMinutes">Polling interval in minutes (5-1440).</param>
-        /// <param name="autoShipOnCreate">Create a shipment automatically when an order arrives.</param>
+        /// <param name="autoShipOnCreate">Send the shipment to the carrier automatically when an incoming order matches a shipping rule.</param>
         /// <param name="defaultCarrierId">Default carrier ID for auto-shipping.</param>
         /// <param name="defaultProductId">Default carrier product ID for auto-shipping.</param>
         /// <param name="defaultAddressId">Default sender address ID for auto-shipping.</param>
@@ -90,9 +90,9 @@ namespace Zippendo.Model
         public Option<string?> SiteUrlOption { get; private set; }
 
         /// <summary>
-        /// WooCommerce store URL.
+        /// Store URL of a WooCommerce or Magento channel.
         /// </summary>
-        /// <value>WooCommerce store URL.</value>
+        /// <value>Store URL of a WooCommerce or Magento channel.</value>
         /* <example>https://butik.dk</example> */
         [JsonPropertyName("siteUrl")]
         public string? SiteUrl { get { return this.SiteUrlOption.Value; } set { this.SiteUrlOption = new Option<string?>(value); } }
@@ -150,9 +150,9 @@ namespace Zippendo.Model
         public Option<bool?> AutoShipOnCreateOption { get; private set; }
 
         /// <summary>
-        /// Create a shipment automatically when an order arrives.
+        /// Send the shipment to the carrier automatically when an incoming order matches a shipping rule.
         /// </summary>
-        /// <value>Create a shipment automatically when an order arrives.</value>
+        /// <value>Send the shipment to the carrier automatically when an incoming order matches a shipping rule.</value>
         /* <example>false</example> */
         [JsonPropertyName("autoShipOnCreate")]
         public bool? AutoShipOnCreate { get { return this.AutoShipOnCreateOption.Value; } set { this.AutoShipOnCreateOption = new Option<bool?>(value); } }
